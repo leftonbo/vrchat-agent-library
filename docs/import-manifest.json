@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-22T01:21:56+09:00",
+  "hash_policy": "sha256; normalized text replaces CRLF with LF only; raw hashes preserve import evidence",
+  "files": [
+    {
+      "path": "skills/udonsharp-authoring/agents/openai.yaml",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "agents/openai.yaml",
+      "imported_raw_sha256": "9eb02dad45ab351a534e6bda30726efd1950330d7a2bc6c39a0e7f584fceed5c",
+      "normalized_sha256": "9eb02dad45ab351a534e6bda30726efd1950330d7a2bc6c39a0e7f584fceed5c"
+    },
+    {
+      "path": "skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoring.cs",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "assets/Editor/UdonSharpAuthoring.cs",
+      "imported_raw_sha256": "28727f11dc31aabc3383764abc58093efb17468d8156ee9d0c8c4af0d2ecf8c1",
+      "normalized_sha256": "28727f11dc31aabc3383764abc58093efb17468d8156ee9d0c8c4af0d2ecf8c1"
+    },
+    {
+      "path": "skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoringWindow.cs",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "assets/Editor/UdonSharpAuthoringWindow.cs",
+      "imported_raw_sha256": "5b49733b6131535b613638b422c7419565350659f4fca0c3aad3d803900d2a76",
+      "normalized_sha256": "5b49733b6131535b613638b422c7419565350659f4fca0c3aad3d803900d2a76"
+    },
+    {
+      "path": "skills/udonsharp-authoring/assets/UnitySkills/UdonSharpAuthoringSkills.cs",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "assets/UnitySkills/UdonSharpAuthoringSkills.cs",
+      "imported_raw_sha256": "09888646e3b1802357fd1d9df6fe44cf03f425effe48ae6637dcb667434d7e95",
+      "normalized_sha256": "09888646e3b1802357fd1d9df6fe44cf03f425effe48ae6637dcb667434d7e95"
+    },
+    {
+      "path": "skills/udonsharp-authoring/references/current-sdk.md",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "references/current-sdk.md",
+      "imported_raw_sha256": "d2a0d91c5172396be0b084371ac697a915307d0e96da9c479101eed33887428e",
+      "normalized_sha256": "d2a0d91c5172396be0b084371ac697a915307d0e96da9c479101eed33887428e"
+    },
+    {
+      "path": "skills/udonsharp-authoring/references/usage.md",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "references/usage.md",
+      "imported_raw_sha256": "e2bb1230669e9740edcbd435110be5cde44418d10c223857e851d46924813264",
+      "normalized_sha256": "e2bb1230669e9740edcbd435110be5cde44418d10c223857e851d46924813264"
+    },
+    {
+      "path": "skills/udonsharp-authoring/scripts/check_editor_sources.py",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "scripts/check_editor_sources.py",
+      "imported_raw_sha256": "579e40701c5a1c236afe81e7c4bc28f76a01b5411e824b254ce4d48938189de1",
+      "normalized_sha256": "579e40701c5a1c236afe81e7c4bc28f76a01b5411e824b254ce4d48938189de1"
+    },
+    {
+      "path": "skills/udonsharp-authoring/scripts/Install-UdonSharpAuthoring.ps1",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "scripts/Install-UdonSharpAuthoring.ps1",
+      "imported_raw_sha256": "08a99038d0ec859752bb16406af951755824de4865f1c310f1f1853e0ec4347e",
+      "normalized_sha256": "08a99038d0ec859752bb16406af951755824de4865f1c310f1f1853e0ec4347e"
+    },
+    {
+      "path": "skills/udonsharp-authoring/SKILL.md",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "SKILL.md",
+      "imported_raw_sha256": "f4b99a2c13d0967b244fe576d6710e9bc42ff3300259627afeddec6dd71d834c",
+      "normalized_sha256": "f4b99a2c13d0967b244fe576d6710e9bc42ff3300259627afeddec6dd71d834c"
+    },
+    {
+      "path": "skills/udonsharp-authoring/tests/Test-Installer.ps1",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "tests/Test-Installer.ps1",
+      "imported_raw_sha256": "7bbfea7836dbb201c29667e5780c183aa03b99939d6ba6041a3ce54d8fead04f",
+      "normalized_sha256": "7bbfea7836dbb201c29667e5780c183aa03b99939d6ba6041a3ce54d8fead04f"
+    },
+    {
+      "path": "skills/udonsharp-authoring/tests/test_source_scan.py",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "tests/test_source_scan.py",
+      "imported_raw_sha256": "35adb2b4ef00871c65617b2dda925d160d896e214df5c19b46cee90500e73a07",
+      "normalized_sha256": "35adb2b4ef00871c65617b2dda925d160d896e214df5c19b46cee90500e73a07"
+    },
+    {
+      "path": "skills/udonsharp-authoring/tests/UdonSharpAuthoringTests.cs",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "tests/UdonSharpAuthoringTests.cs",
+      "imported_raw_sha256": "68a31ae9fa587e7bcb4afcce0d3330f20d3d750babe5b662b1f13e92bff23894",
+      "normalized_sha256": "68a31ae9fa587e7bcb4afcce0d3330f20d3d750babe5b662b1f13e92bff23894"
+    },
+    {
+      "path": "skills/udonsharp-authoring/tests/UdonSharpInspectorProbe.cs",
+      "source_id": "LOCAL-AUTHORING",
+      "source_path": "tests/UdonSharpInspectorProbe.cs",
+      "imported_raw_sha256": "4c6cc53b225c7ffb60f797552766d1304c6320ddf2da65c0e95a808152a95cdd",
+      "normalized_sha256": "4c6cc53b225c7ffb60f797552766d1304c6320ddf2da65c0e95a808152a95cdd"
+    },
+    {
+      "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
+      "source_id": "LOCAL-UI",
+      "source_path": ".agents/skills/vrchat-ui-authoring-guidelines/SKILL.md",
+      "imported_raw_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",
+      "normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a"
+    }
+  ]
+}

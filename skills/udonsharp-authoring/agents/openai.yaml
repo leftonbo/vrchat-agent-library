@@ -1,0 +1,4 @@
+interface:
+  display_name: "UdonSharp Authoring"
+  short_description: "Edit UdonSharp safely and clean redundant backing caches"
+  default_prompt: "Use $udonsharp-authoring to add or edit UdonSharpBehaviours, review Editor tooling, or audit and clean redundant backing variables while preserving migration data and references."

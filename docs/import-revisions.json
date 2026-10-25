@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "baseline": "docs/import-manifest.json",
+  "revisions": [
+    {
+      "path": "skills/udonsharp-authoring/references/current-sdk.md",
+      "baseline_normalized_sha256": "d2a0d91c5172396be0b084371ac697a915307d0e96da9c479101eed33887428e",
+      "current_normalized_sha256": "ad2aca8ed3cd4d4e7aaf6c4ea6ea1f5e88193d217a1a5401f0326e913c971f39",
+      "changed_at": "2026-10-22T02:15:04+09:00",
+      "reason": "Identify imported historical source and Editor evidence; no current runtime revalidation"
+    },
+    {
+      "path": "skills/udonsharp-authoring/SKILL.md",
+      "baseline_normalized_sha256": "f4b99a2c13d0967b244fe576d6710e9bc42ff3300259627afeddec6dd71d834c",
+      "current_normalized_sha256": "336f89824a07b6cc49abc9b4e2e94f13746c8f9397ae36bfd6d7016e8bdf0dc7",
+      "changed_at": "2026-10-22T02:15:04+09:00",
+      "reason": "Clarify historical SDK scope, core-only path, installer boundary and sibling routing"
+    },
+    {
+      "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
+      "baseline_normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",
+      "current_normalized_sha256": "e1f13f86e736a5a581dff65851339e56db2381aae7abe4c9243643fcdffe58cf",
+      "changed_at": "2026-10-22T02:15:04+09:00",
+      "reason": "Clarify UI policy, preserve authored custom materials, separate evidence layers, add conditional sibling routing"
+    }
+  ]
+}

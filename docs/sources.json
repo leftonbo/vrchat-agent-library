@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-22T01:21:56+09:00",
+  "sources": [
+    {
+      "id": "LOCAL-AUTHORING",
+      "kind": "local-git-snapshot",
+      "repository": "World-Itagashi",
+      "snapshot_commit": "a28be6e1ca88fc1727686088754695e6908a3975",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "files": [
+        {
+          "path": ".agents/skills/udonsharp-authoring/agents/openai.yaml",
+          "sha256": "9eb02dad45ab351a534e6bda30726efd1950330d7a2bc6c39a0e7f584fceed5c",
+          "normalized_sha256": "9eb02dad45ab351a534e6bda30726efd1950330d7a2bc6c39a0e7f584fceed5c"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoring.cs",
+          "sha256": "28727f11dc31aabc3383764abc58093efb17468d8156ee9d0c8c4af0d2ecf8c1",
+          "normalized_sha256": "28727f11dc31aabc3383764abc58093efb17468d8156ee9d0c8c4af0d2ecf8c1"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoringWindow.cs",
+          "sha256": "5b49733b6131535b613638b422c7419565350659f4fca0c3aad3d803900d2a76",
+          "normalized_sha256": "5b49733b6131535b613638b422c7419565350659f4fca0c3aad3d803900d2a76"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/assets/UnitySkills/UdonSharpAuthoringSkills.cs",
+          "sha256": "09888646e3b1802357fd1d9df6fe44cf03f425effe48ae6637dcb667434d7e95",
+          "normalized_sha256": "09888646e3b1802357fd1d9df6fe44cf03f425effe48ae6637dcb667434d7e95"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/references/current-sdk.md",
+          "sha256": "d2a0d91c5172396be0b084371ac697a915307d0e96da9c479101eed33887428e",
+          "normalized_sha256": "d2a0d91c5172396be0b084371ac697a915307d0e96da9c479101eed33887428e"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/references/usage.md",
+          "sha256": "e2bb1230669e9740edcbd435110be5cde44418d10c223857e851d46924813264",
+          "normalized_sha256": "e2bb1230669e9740edcbd435110be5cde44418d10c223857e851d46924813264"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/scripts/check_editor_sources.py",
+          "sha256": "579e40701c5a1c236afe81e7c4bc28f76a01b5411e824b254ce4d48938189de1",
+          "normalized_sha256": "579e40701c5a1c236afe81e7c4bc28f76a01b5411e824b254ce4d48938189de1"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/scripts/Install-UdonSharpAuthoring.ps1",
+          "sha256": "08a99038d0ec859752bb16406af951755824de4865f1c310f1f1853e0ec4347e",
+          "normalized_sha256": "08a99038d0ec859752bb16406af951755824de4865f1c310f1f1853e0ec4347e"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/SKILL.md",
+          "sha256": "f4b99a2c13d0967b244fe576d6710e9bc42ff3300259627afeddec6dd71d834c",
+          "normalized_sha256": "f4b99a2c13d0967b244fe576d6710e9bc42ff3300259627afeddec6dd71d834c"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/tests/Test-Installer.ps1",
+          "sha256": "7bbfea7836dbb201c29667e5780c183aa03b99939d6ba6041a3ce54d8fead04f",
+          "normalized_sha256": "7bbfea7836dbb201c29667e5780c183aa03b99939d6ba6041a3ce54d8fead04f"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/tests/test_source_scan.py",
+          "sha256": "35adb2b4ef00871c65617b2dda925d160d896e214df5c19b46cee90500e73a07",
+          "normalized_sha256": "35adb2b4ef00871c65617b2dda925d160d896e214df5c19b46cee90500e73a07"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/tests/UdonSharpAuthoringTests.cs",
+          "sha256": "68a31ae9fa587e7bcb4afcce0d3330f20d3d750babe5b662b1f13e92bff23894",
+          "normalized_sha256": "68a31ae9fa587e7bcb4afcce0d3330f20d3d750babe5b662b1f13e92bff23894"
+        },
+        {
+          "path": ".agents/skills/udonsharp-authoring/tests/UdonSharpInspectorProbe.cs",
+          "sha256": "4c6cc53b225c7ffb60f797552766d1304c6320ddf2da65c0e95a808152a95cdd",
+          "normalized_sha256": "4c6cc53b225c7ffb60f797552766d1304c6320ddf2da65c0e95a808152a95cdd"
+        }
+      ],
+      "note": "ユーザー領域の13ファイルをimport。Itagashi/HotPlateのcopyとの一致を別途検査。core/window/adapterの原本を含む。"
+    },
+    {
+      "id": "LOCAL-UI",
+      "kind": "local-git-snapshot",
+      "repository": "VRCWorld-HotPlateSurvival",
+      "snapshot_commit": "829b4ce631a5bab190e17c1fbee4a0522c2f3c21",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "files": [
+        {
+          "path": ".agents/skills/vrchat-ui-authoring-guidelines/SKILL.md",
+          "sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",
+          "normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a"
+        }
+      ],
+      "note": "同名の新規worldテンプレートとも完全一致。Itagashiのproject-local同名copyは未確認ではなく今回存在しない。"
+    },
+    {
+      "id": "LAB-MEMBER",
+      "kind": "local-git-snapshot",
+      "repository": "VRCWorld-TonboUdonLabs",
+      "snapshot_commit": "dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "files": [
+        {
+          "path": "Documents/Reports/2026-09-25-udon-performance-member-cost.md",
+          "sha256": "aeef54a9975ca8efd5badb023b186aacf461c550fce23cc35d559a4d869955a7",
+          "normalized_sha256": "aeef54a9975ca8efd5badb023b186aacf461c550fce23cc35d559a4d869955a7"
+        },
+        {
+          "path": "Documents/Reports/2026-09-25-udon-performance-member-cost/raw-editor.csv",
+          "sha256": "7a25d302b6637444a292fcdae20acb14541e544e275eefb6fb633f35200f84e1",
+          "normalized_sha256": "0eeeb2cc81ebcf98c785d77a47c6bcbf95e5a2c6c16072295b0f627ebb47c07d"
+        }
+      ],
+      "note": "レポートと保存証跡の静的読取。生データはhashを記録するだけでこのrepoには複製せず、再測定・再解析しない。"
+    },
+    {
+      "id": "LAB-SHARED",
+      "kind": "local-git-snapshot",
+      "repository": "VRCWorld-TonboUdonLabs",
+      "snapshot_commit": "dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "files": [
+        {
+          "path": "Documents/Reports/2026-09-25-udon-shared-data-keys.md",
+          "sha256": "66e0d3e02c665bae31c6e92bed2a446fcace58dfb49627f28f63bfa0eaca7843",
+          "normalized_sha256": "01baee04dd455f1f32aadf6290023b7e5ba0c7568f992ae23371905c2da389aa"
+        },
+        {
+          "path": "Documents/Reports/2026-09-25-udon-shared-data-keys/raw-editor.csv",
+          "sha256": "c176872aeb6251cbfa7959ec1de206e9e4907299de86fdc2fbe64462264e8c60",
+          "normalized_sha256": "2b3096b0b6a10230232061f92b63fb0334dcec02bdb99c7522ebf3319512c55b"
+        },
+        {
+          "path": "Documents/Reports/2026-09-25-udon-shared-data-keys/raw-client.csv",
+          "sha256": "3a7e8ee98ff772c4319069578f251a252fe60fce24d65508ad7788f4e71320ff",
+          "normalized_sha256": "bc8bb0b5bc64796c0498114265ffee1c11ecb33fff838720aecf106a6853a3e0"
+        }
+      ],
+      "note": "レポートと保存証跡の静的読取。生データはhashを記録するだけでこのrepoには複製せず、再測定・再解析しない。"
+    },
+    {
+      "id": "LAB-INTERDATA",
+      "kind": "local-git-snapshot",
+      "repository": "VRCWorld-TonboUdonLabs",
+      "snapshot_commit": "dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "files": [
+        {
+          "path": "Documents/Reports/2026-10-21-udon-interdata-t174.md",
+          "sha256": "9e9ac7498173b7d92849ae46f2f79db6b0041f1ef5daf23b31a91eb6095aa100",
+          "normalized_sha256": "9e9ac7498173b7d92849ae46f2f79db6b0041f1ef5daf23b31a91eb6095aa100"
+        },
+        {
+          "path": "Documents/Reports/2026-10-21-udon-interdata-t174/raw-editor.csv",
+          "sha256": "76a17ac050531aded0fa4be60b0138457b823b4d93874b3fbab006f294b15d40",
+          "normalized_sha256": "f09e72f295324c6b657c06c610c73ce902acbbf7b6d0e7585b6dc923787b3294"
+        },
+        {
+          "path": "Documents/Reports/2026-10-21-udon-interdata-t174/reproducibility.json",
+          "sha256": "d07ff3fedff482bd1ec943a4de6731d1079be6b735a848e641b74a0eb4cedcd0",
+          "normalized_sha256": "d72ceda171849caa6ac6c694e8863ffaf87dd1b07536ad9340aadf05386da31a"
+        },
+        {
+          "path": "Documents/Reports/2026-10-21-udon-interdata-t174/editor-evidence.txt",
+          "sha256": "d27ed567a42aef030e6a234c699d6d9ec950ca1657f55df2e6c80d32e499aa4d",
+          "normalized_sha256": "d27ed567a42aef030e6a234c699d6d9ec950ca1657f55df2e6c80d32e499aa4d"
+        }
+      ],
+      "note": "レポートと保存証跡の静的読取。生データはhashを記録するだけでこのrepoには複製せず、再測定・再解析しない。"
+    },
+    {
+      "id": "LAB-PERSISTENCE",
+      "kind": "local-git-snapshot",
+      "repository": "VRCWorld-TonboUdonLabs",
+      "snapshot_commit": "dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "files": [
+        {
+          "path": "Documents/Reports/2026-10-01-playerobject-persistence.md",
+          "sha256": "4435b98916b24aa131ecb9ef4cf748b6133bff31d610db73af4519166fd0d25f",
+          "normalized_sha256": "4435b98916b24aa131ecb9ef4cf748b6133bff31d610db73af4519166fd0d25f"
+        },
+        {
+          "path": "Documents/Reports/2026-10-01-playerobject-persistence-showcase/client-results-20261001-212152.md",
+          "sha256": "3f3d58526e3016ec8e7916a89f543b1df70cfb108272acc39f6768bb0f8c9bca",
+          "normalized_sha256": "3f3d58526e3016ec8e7916a89f543b1df70cfb108272acc39f6768bb0f8c9bca"
+        },
+        {
+          "path": "Documents/Reports/2026-10-01-playerobject-persistence-showcase/raw-client-restored-20261001-212152.tsv",
+          "sha256": "54647c14b912640d687db9b9094fec97022296579047aed46824b902881099e4",
+          "normalized_sha256": "54647c14b912640d687db9b9094fec97022296579047aed46824b902881099e4"
+        }
+      ],
+      "note": "レポートと保存証跡の静的読取。生データはhashを記録するだけでこのrepoには複製せず、再測定・再解析しない。"
+    },
+    {
+      "id": "USER-STATION",
+      "kind": "user-report",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "本chatで提示。X/Z傾斜で姿勢異常、着座時の傾き修正で回避。独立した回避策の確認なし。"
+    },
+    {
+      "id": "USER-TIME",
+      "kind": "user-report",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "本chatでサーバータイムのオーバーフロー/負値が提示された。"
+    },
+    {
+      "id": "WEB-SKILLS",
+      "kind": "official-documentation",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "title": "Build skills",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "metadata→本文→reference。同名Skillは自動統合されない。"
+    },
+    {
+      "id": "WEB-STATION",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/components/vrc_station/",
+      "title": "VRC Station",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "Station設定の資料。着座時水平化の保証は見つからず。"
+    },
+    {
+      "id": "WEB-STATION-TWIST",
+      "kind": "community-reproduction",
+      "url": "https://feedback.vrchat.com/bug-reports/p/lower-upper-body-twists-in-moving-stations-for-desktop",
+      "title": "Lower/upper body twists in moving stations for desktop",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "Y回転を含む関連症状。ユーザーのX/Z傾斜と同一原因/回避策ではない。"
+    },
+    {
+      "id": "WEB-STATION-POSE",
+      "kind": "community-reproduction",
+      "url": "https://feedback.vrchat.com/vrchat-ik-20/p/wrong-behavior-in-desktop-when-entering-upright-in-stations",
+      "title": "Wrong behavior in desktop when entering upright in stations",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "姿勢・Tracking Controlの条件を持つ原投稿。"
+    },
+    {
+      "id": "WEB-API",
+      "kind": "official-documentation",
+      "url": "https://udonsharp.docs.vrchat.com/vrchat-api/#networking",
+      "title": "VRChat API: Networking",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "時刻APIの型と差分APIのみを採用。古いAPI表の他項目を一律に現在仕様としない。"
+    },
+    {
+      "id": "WEB-TIME-PHI",
+      "kind": "community-reproduction",
+      "url": "https://phi16.hatenablog.com/entry/2025/01/08/023655",
+      "title": "メモ GetServerTimeInSecondsの結果を引き算してはいけない",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "投稿者による観測とコード、推定実装を区別。リンク先動画自体は今回再生・検証せず。"
+    },
+    {
+      "id": "WEB-TIME-REPORT",
+      "kind": "community-report",
+      "url": "https://feedback.vrchat.com/udon/p/networkinggetservertimeinmilliseconds-odd-behavior",
+      "title": "Networking.GetServerTimeInMilliseconds odd behavior",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "取得時needs more information。符号差報告の存在を確認したもの。"
+    },
+    {
+      "id": "WEB-TIME-DOCREQUEST",
+      "kind": "community-report",
+      "url": "https://feedback.vrchat.com/sdk-bug-reports/p/document-getservertimeinseconds-wrapping",
+      "title": "Document GetServerTimeInSeconds wrapping",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "取得時tracked、2026-07-26の文書化要望。内部説明は投稿者の伝聞。"
+    },
+    {
+      "id": "WEB-NETCOMP",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/udon/networking/network-components/",
+      "title": "Network Components",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "OnVariableChanged、OnDeserialization、sendTimeの基準等。"
+    },
+    {
+      "id": "WEB-LATEJOIN",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/udon/networking/late-joiners/",
+      "title": "Late Joiners and Sync Issues",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "イベント非再生と状態の復元。"
+    },
+    {
+      "id": "WEB-NET-ORDER",
+      "kind": "community-primary-response",
+      "url": "https://feedback.vrchat.com/udon/p/vrchat-udon-sync-break-compatibility-due-to-networkchange",
+      "title": "VRChat Udon Sync break Compatibility",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "2025-05-14 _tau_の元コードへの回答。serializationとevent間の順序を保証しないという説明。"
+    },
+    {
+      "id": "WEB-NET-EARLY",
+      "kind": "community-reproduction",
+      "url": "https://feedback.vrchat.com/udon/p/1539-later-joiners-onvariablechanged-can-be-fired-before-start-if-the-object-own",
+      "title": "Later-Joiner OnVariableChanged before Start",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "build1539/1544の報告。現在版未再現。"
+    },
+    {
+      "id": "WEB-NET-START",
+      "kind": "historical-community-reproduction",
+      "url": "https://feedback.vrchat.com/udon/p/requestserialization-during-start-does-not-synchronise-to-late-joiners",
+      "title": "RequestSerialization during Start late joiners",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "2024.4.1p3回帰、取得時available in future release。修正済み/未修正の現在判断は保留。"
+    },
+    {
+      "id": "WEB-ARRAY-NULL",
+      "kind": "community-suggestion",
+      "url": "https://ask.vrchat.com/t/is-array-cannot-be-synced/22863",
+      "title": "Is array cannot be synced?",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "string要素nullへの提案は解決確認/最小再現が乏しい。保留候補。"
+    },
+    {
+      "id": "WEB-DATALIST",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/udon/data-containers/data-lists/",
+      "title": "Data Lists",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "型を確認するTryGetValue、無効操作による停止、直接同期不可を記載。"
+    },
+    {
+      "id": "WEB-NETVARS",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/udon/networking/variables/",
+      "title": "Network Variables",
+      "checked_at": "2026-10-22T01:21:56+09:00",
+      "note": "同期変数の現在の案内を読取。"
+    },
+    {
+      "id": "WEB-STATION-LEGACY",
+      "kind": "historical-community-note",
+      "url": "https://vrcworld.wiki.fc2.com/wiki/VRC_Station",
+      "checked_at": "2026-10-22T02:15:04+09:00",
+      "page_last_updated": "2019-09-02 23:04:42",
+      "scope": "Advanced use: enter upright then tilt; Enter world rotation zero",
+      "limitations": [
+        "Old SDK-era note; current runtime unverified",
+        "Linked original posts/videos not inspected"
+      ]
+    },
+    {
+      "id": "WEB-STATION-REDESIGN",
+      "kind": "community-report",
+      "url": "https://feedback.vrchat.com/feature-requests/p/create-a-new-version-of-vrcstation",
+      "checked_at": "2026-10-22T02:15:04+09:00",
+      "scope": "Request dated 2024-04-03 and non-upright/animator comment dated 2026-03-11",
+      "limitations": [
+        "User posts on official feedback host, not official guarantees",
+        "Not an exact workaround reproduction"
+      ]
+    },
+    {
+      "id": "CHAT-STATION",
+      "kind": "user-provided-conversation-transcript",
+      "conversation_id": "6ad8e982-b788-83ee-b580-f947d4c04fcb",
+      "title": "VRC Station姿勢崩れ調査",
+      "checked_at": "2026-10-22T02:15:04+09:00",
+      "access": "read_thread returned content reference; browser body failed to load; full answer supplied by user",
+      "scope": "Pointers to external sources; two pages independently read",
+      "limitations": [
+        "AI synthesis is not runtime evidence",
+        "Sample code and fixed two-frame delay not adopted"
+      ]
+    }
+  ]
+}

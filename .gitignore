@@ -1,0 +1,34 @@
+# Local working material, reports and machine-specific settings
+/LocalOnly/
+/work/
+/.vscode/
+/.idea/
+/.venv/
+/venv/
+.env
+.env.*
+!.env.example
+
+# Python/tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Per-project install state (examples remain shared)
+install-state.json
+
+# Logs, backups and editor temporary files
+*.log
+*.bak
+*.tmp
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

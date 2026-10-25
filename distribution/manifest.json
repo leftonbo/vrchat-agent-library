@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "library": "vrchat-agent-library",
+  "candidate_version": "0.1.0",
+  "state": "initial-unreleased",
+  "distribution_mode": "pinned-copy",
+  "deployment_implemented": false,
+  "skills": [
+    {
+      "name": "vrchat-ui-authoring-guidelines",
+      "source": "skills/vrchat-ui-authoring-guidelines",
+      "target": ".agents/skills/vrchat-ui-authoring-guidelines"
+    },
+    {
+      "name": "udonsharp-authoring",
+      "source": "skills/udonsharp-authoring",
+      "target": ".agents/skills/udonsharp-authoring"
+    },
+    {
+      "name": "vrchat-world-troubleshooting",
+      "source": "skills/vrchat-world-troubleshooting",
+      "target": ".agents/skills/vrchat-world-troubleshooting"
+    },
+    {
+      "name": "udon-performance-reference",
+      "source": "skills/udon-performance-reference",
+      "target": ".agents/skills/udon-performance-reference"
+    }
+  ],
+  "exclude": [
+    "install-state.json",
+    ".meta",
+    ".pyc",
+    "__pycache__"
+  ],
+  "profiles": {
+    "none": [],
+    "core": [
+      {
+        "source": "skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoring.cs",
+        "target": "Assets/TonboWorkshop/Editor/UdonSharpAuthoring/UdonSharpAuthoring.cs"
+      },
+      {
+        "source": "skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoringWindow.cs",
+        "target": "Assets/TonboWorkshop/Editor/UdonSharpAuthoring/UdonSharpAuthoringWindow.cs"
+      }
+    ],
+    "core-with-unityskills": [
+      {
+        "source": "skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoring.cs",
+        "target": "Assets/TonboWorkshop/Editor/UdonSharpAuthoring/UdonSharpAuthoring.cs"
+      },
+      {
+        "source": "skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoringWindow.cs",
+        "target": "Assets/TonboWorkshop/Editor/UdonSharpAuthoring/UdonSharpAuthoringWindow.cs"
+      },
+      {
+        "source": "skills/udonsharp-authoring/assets/UnitySkills/UdonSharpAuthoringSkills.cs",
+        "target": "Assets/TonboWorkshop/Editor/UdonSharpAuthoring/UdonSharpAuthoringSkills.cs"
+      }
+    ]
+  },
+  "provenance_export": {
+    "source": "docs/sources.json",
+    "target": ".agents/vrchat-library-sources.json"
+  },
+  "lock_target": ".agents/vrchat-library.lock.json"
+}
