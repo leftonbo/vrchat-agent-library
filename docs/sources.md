@@ -1,6 +1,6 @@
 ---
 created_at: "2026-10-22T01:21:56+09:00"
-updated_at: "2026-10-22T02:16:21+09:00"
+updated_at: "2026-10-25T13:31:09+09:00"
 category: "provenance"
 ---
 
@@ -52,3 +52,13 @@ LAB-NULL-T209: VRCWorld-TonboUdonLabs `626f732055ad53ae8eb2dbf33cbf61af46030d95`
 - CHAT-STATION: 補足会話 `6ad8e982-b788-83ee-b580-f947d4c04fcb`。本文取得不具合のため利用者提供の回答本文を参照し、外部URLを直接確認。会話の推論・実装例を検証結果として扱わない。
 
 初期取り込みhashは保持する。今回からの意図した変更は [改訂台帳](import-revisions.json) に初期hash・現在hash・理由を記録する。上記のcopy一致確認は初期時点の記録であり、共通repoで改訂した文書が今も原本一致するという意味ではない。
+
+## MassiveMedalPusherのUI Skill収録確認（2026-10-25）
+
+共通repoには [vrchat-ui-authoring-guidelines](../skills/vrchat-ui-authoring-guidelines/SKILL.md) を初期commitから収録済み。LOCAL-UI-MMPとしてWorld-MassiveMedalPusher `44f0393a1fac05e09edfd425e66d4cfbc4e684de` の `.agents/skills/vrchat-ui-authoring-guidelines/SKILL.md` を読取り・hash照合し、共通repoの `a3059d7` 時点と差分比較した。原文一致ではなく、主要チェック項目が既にあることの確認である。
+
+- 両版ともWorld Space Canvas、GraphicRaycaster/VRCUiShape、trigger BoxCollider、SDK material選択、Selectable Navigation=None、ScrollRect感度0を扱う。
+- MassiveMedalPusher版には、audit-onlyは読取専用、対象hierarchyの限定、Editor利用不可時の報告、unity-skills利用が明記されている。共通版の使用時も対象projectと依頼の権限・手順を優先する。
+- 共通版には意図したcustom Materialの保持、project承認済みEditor手段、兄弟Skillへの参照、Editor/ClientSimと実client/HMDの確認層分離がある。これらをMassiveMedalPusher版で上書きしない。
+
+「未収録なら取り込む」という依頼に対し、既存Skillを維持して照合結果を記録した。別名・二重copyの追加、両版の自動同期、MassiveMedalPusherや他worldへの変更は行っていない。これは文書内容の確認で、実際のUIやruntime動作の検証ではない。初期取り込み元LOCAL-UIとそのhash台帳は維持する。

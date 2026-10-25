@@ -420,6 +420,33 @@
         }
       ],
       "note": "Read the committed report and saved evidence. No Unity/client rerun or raw-data reanalysis in this library task. Measurement base dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337 differs from the committed result snapshot."
+    },
+    {
+      "id": "LOCAL-UI-MMP",
+      "kind": "local-git-snapshot",
+      "repository": "World-MassiveMedalPusher",
+      "snapshot_commit": "44f0393a1fac05e09edfd425e66d4cfbc4e684de",
+      "checked_at": "2026-10-25T13:31:09+09:00",
+      "hash_basis": "git-blob-at-snapshot; working text normalized match checked",
+      "files": [
+        {
+          "path": ".agents/skills/vrchat-ui-authoring-guidelines/SKILL.md",
+          "sha256": "c971b64f95f6a93d63d4e7d831d72650c2a6060bf8ee6609d611d95ec6132515",
+          "normalized_sha256": "c971b64f95f6a93d63d4e7d831d72650c2a6060bf8ee6609d611d95ec6132515"
+        }
+      ],
+      "comparison": {
+        "target": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
+        "target_snapshot_commit": "a3059d78e4fed720d190283a777dcfd659a6bd09",
+        "target_normalized_sha256": "e1f13f86e736a5a581dff65851339e56db2381aae7abe4c9243643fcdffe58cf",
+        "normalized_content_identical": false,
+        "coverage": "Same named skill already present: World Space Canvas, GraphicRaycaster/VRCUiShape, trigger BoxCollider, SDK material selection, Selectable navigation and ScrollRect sensitivity.",
+        "differences": [
+          "MassiveMedalPusher explicitly scopes read-only audits, target hierarchies, unavailable Editor handling and unity-skills usage.",
+          "Library preserves intentional custom materials, project-approved Editor workflow, sibling-skill routing and separate runtime evidence layers."
+        ],
+        "action": "Record presence and differences only; no duplicate import, skill overwrite, consumer update or Unity validation."
+      }
     }
   ]
 }

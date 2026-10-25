@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- MassiveMedalPusherのUI Skillを固定commitで照合し、共通repoに既存収録済みであることと両版の差分を出典台帳に記録。重複取り込み・上書き・world配布は行わない。
+
 - T209の固定commitを根拠に、型・有効性の意味を優先したnullチェックの選択指針を追加。生成命令数、過去Editor実測、未測定の実clientを区別し、IsValidから暗黙boolへの一括置換は推奨しない。
 
 ## 0.1.0 — initial local version (2026-10-25)
