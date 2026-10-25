@@ -1,34 +1,49 @@
 ---
-created_at: "2026-10-22T01:21:56+09:00"
-updated_at: "2026-10-22T02:16:21+09:00"
-status: "conditional"
-runtime_revalidated: false
-evidence_kinds: ["documented", "community-reproduction", "community-report", "user-report"]
-source_ids: ["USER-TIME", "WEB-API", "WEB-TIME-PHI", "WEB-TIME-REPORT", "WEB-TIME-DOCREQUEST", "WEB-NETCOMP"]
-execution_layer: "official-documentation-and-external-observation"
-limitations: ["Current client wrap and delta behavior not retested", "Internal algorithm and unlimited elapsed-time horizon not guaranteed"]
+created_at: '2026-10-22T01:21:56+09:00'
+updated_at: '2026-10-25T14:27:43+09:00'
+source_ids:
+- WEB-API
+- WEB-TIME-PHI
+- USER-TIME
+- LIBRARY-POLICY-20261025
 ---
 
-# サーバータイムの負値と周回
+# サーバー時刻・差分・永続期限
 
-## 確認できたこと
+## サーバー時刻差分API
 
-[公式API表](https://udonsharp.docs.vrchat.com/vrchat-api/#networking)は、GetServerTimeInMillisecondsがint、GetServerTimeInSecondsがdouble、CalculateServerDeltaTimeが秒timestamp間の差分APIであることを記載する。intからdoubleへの見かけの型変更だけでは非周回時計と判断できない。
+**通常の選択**
 
-[phi16の調査記事](https://phi16.hatenablog.com/entry/2025/01/08/023655)は周回の観測動画へのリンクと観察用コードを掲載している。記事内の内部処理・境界値は推定を含む。今回そのコード/動画の実行・再現は行っていない。
+秒単位のサーバーtimestampは `Networking.GetServerTimeInSeconds()` で取得し、経過時間は `Networking.CalculateServerDeltaTime(now, previous)` で求める。「候補」ではなく標準経路とする。
 
-[負値の公開報告](https://feedback.vrchat.com/udon/p/networkinggetservertimeinmilliseconds-odd-behavior)は再入室等に伴う符号差を報告するが、取得時の状態はneeds more information。[周回の文書化要望](https://feedback.vrchat.com/sdk-bug-reports/p/document-getservertimeinseconds-wrapping)もtrackedであり、投稿者の内部実装の説明を公式保証として採用しない。
+期限判定は、開始timestampと継続時間を持ち、経過時間を継続時間と比較する。取得値が負であることを未初期化判定に使わず、初期化状態はbool等で別に持つ。
 
-## 症状と注意
+**例外条件**
 
-負値を未初期化のsentinelにすると有効な時刻を拒否する可能性がある。単純な `now >= deadline` や巨大な差を通常の経過時間として扱う実装は、周回を考慮しているか調べる。DeserializationResult.sendTimeの負値は起動時刻基準による別の現象であり、この周回と混同しない。
+- 既存のミリ秒形式・通信形式との互換が必要な箇所は、その境界で既存形式を維持する。秒timestampとミリ秒値を混在させない。
+- 日付や再入室を跨ぐ期限はA07の永続時刻方式にする。
+- 手元だけの短い表示演出にはサーバー時計を追加しない。
 
-## 対処の出発点
+**完了条件**
 
-秒timestamp同士の差分は公式のCalculateServerDeltaTime(now, previous)を候補にする。引数順、起点の共有方法、負値の扱い、時計の単位を確認する。負値を0へclamp、Abs、正値へmaskする変更は連続性を失うので一律の修正にしない。
+単位・引数順・開始状態が明確で、負値をclamp/Abs/符号maskで補正しない。通常経過、負値の起点、期限前後で意図した分岐になる。周回を待つ長時間試験を通常改修の条件にしない。
 
-長期間・複数周回を無制限に解決するAPIとは確認していない。記事の推定アルゴリズムや「約半数」「約25日」を全clientの保証へ変えない。起動・joinが0始まり、符号が滞在中不変、全clientに完全同時刻という仮定も採用しない。
+## 単位・長期用途の選択
 
-## 未検証と次の確認
+**通常の選択**
 
-現在SDK/clientで正→負境界と負→正境界、通常/負値起点、late joinでの起点復元、期限/経過の判定を分けて確認する。境界値を注入した算術テスト、ClientSim、実client時計の検証は別結果として残す。今回API表と原投稿を読んだ段階で、runtime修正コードは提供していない。
+| 用途 | 選ぶ方式 |
+|---|---|
+| ローカルの短い演出・UI待機 | 既存のUnityローカル時計。新規ならrealtimeSinceStartup系 |
+| 同じinstance内で共有する経過時間 | サーバー秒timestamp＋差分API |
+| 日付判定・再入室を跨ぐ期限 | UTCの絶対日時を保存。新規の保存単位はlongのUnix秒 |
+
+永続期限にはserver-time値を保存しない。日時の取得はprojectの既存UTC時計を使う。既存基盤がなければ `DateTime.UtcNow` を使い、参加者共通のゲーム判定はownerの判定結果を同期する。これは不正防止用の信頼時刻とは扱わない。
+
+**例外条件**
+
+既存のsave・外部API・通信形式が別単位なら互換性を優先し、読込／出力の境界で変換する。時刻改変への耐性が要件にある場合だけ、projectで採用済みの信頼できる時刻取得方式を使う。共通Skillだけを理由に外部サービスを導入しない。
+
+**完了条件**
+
+用途、時計の起点、保存単位、期限の判定主体が一意に分かる。再入室後に必要な期限が復元され、未初期化と有効な負のserver-timeを混同しない。

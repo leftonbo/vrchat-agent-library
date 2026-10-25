@@ -5,23 +5,20 @@ description: Diagnose VRChat world-specific station pose, server-time, persisten
 
 # VRChat world troubleshooting
 
-対象projectのAGENTSと固有仕様を読み、症状・SDK/Unity/client版・platform・owner/late join・発生時点を確認する。今回のユーザー依頼と作業範囲を優先する。
+対象projectの規約、今回の依頼範囲、対象の症状・発生時点を読み、通常の手順から進める。既存の差分とUnityの未保存状態を保護する。
 
-症状に合うreferenceだけ読む。
+| 症状・判断 | 読むreference |
+|---|---|
+| 傾斜Stationで姿勢が崩れる・傾斜座席を作る | [水平入場と復元](references/station-rotation.md) |
+| 負のserver time、差分、期限・日付 | [時刻方式](references/server-time-wraparound.md) |
+| PlayerObjectの保存・復元・保存形式変更 | [Persistence](references/playerobject-persistence.md) |
+| Start前callback、初期送信、途中参加、string配列 | [同期と初期化](references/networking-lifecycle.md) |
+| 試作と恒久対処の判断、固定待ち、依頼範囲 | [作業判断](references/working-policy.md) |
 
-| 症状・問い | reference | 根拠の範囲 |
-|---|---|---|
-| 傾いたStationで姿勢が崩れる | [Station rotation](references/station-rotation.md) | 水平入場の過去資料と関連報告。現在版での回避効果は未検証 |
-| server timeが負値・巻き戻りになる | [Server time](references/server-time-wraparound.md) | 公式APIの型・差分API、外部再現報告。現在の実client未確認 |
-| PlayerObjectの値が再入室後に消える | [Persistence](references/playerobject-persistence.md) | Labsの条件付き実測記録 |
-| 途中参加・初期化順・同期値とイベントが合わない | [Networking lifecycle](references/networking-lifecycle.md) | 公式仕様、原投稿の再現報告、古い版の不具合を区別 |
+選んだ方式と例外を明示して実装または調査を進める。資料の根拠ラベルだけで、依頼された試作や検証を止めない。固定待ちは完了event／状態判定を優先し、採用手順や局所的な比較条件として使う場合は起点・終了・中断時の復旧を持たせる。
 
-referenceの確定情報と未検証の対処候補を分けて説明する。関連報告を同一原因と断定しない。観測のない「いつでも直る」変更、固定フレーム待ち、一括属性置換を追加しない。
-
-調査から変更へ進む場合は、必要なruntime/authoring Skillと対象projectの正規手段を使う。Unityの未保存状態や既存差分を保護し、実行層を選ぶ。Stationの姿勢や独立clientの同期を静的確認・ClientSimだけで検証済みにしない。
-
-回答は、観測、根拠、成立条件、安全な次の確認、未確認事項を簡潔に示す。既存worldへの変更は、その依頼の範囲で別途判断する。
+完了条件は対象referenceと今回の成果に合わせる。通常変更はcompileと局所確認、症状修正はその再現条件での改善、性能改善は同条件の前後比較を使う。実施した確認を簡潔に報告し、依頼にない機種・環境の定型チェックを増やさない。
 
 ## 他Skillへの引継ぎ
 
-保存値・cache・Prefab同期設定・Editor工具の変更は [udonsharp-authoring](../udonsharp-authoring/SKILL.md) の担当。Canvas入力/描画の設定は [UI guidelines](../vrchat-ui-authoring-guidelines/SKILL.md)、呼び出し費用の比較は [performance reference](../udon-performance-reference/SKILL.md) を必要時だけ読む。runtime実装は対象projectの既存手順を使い、診断だけでinstallerやcleanupを起動しない。
+保存値・cache・Prefab同期設定・Editor工具は [udonsharp-authoring](../udonsharp-authoring/SKILL.md)、Canvas設定は [UI guidelines](../vrchat-ui-authoring-guidelines/SKILL.md)、費用比較は [performance reference](../udon-performance-reference/SKILL.md) を必要時に使う。runtime実装は対象projectの手順に従う。診断だけでinstaller・cleanup・他worldの更新を開始しない。

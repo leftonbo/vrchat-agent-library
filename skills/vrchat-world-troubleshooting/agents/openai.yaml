@@ -1,4 +1,4 @@
 interface:
   display_name: "VRChat World Troubleshooting"
-  short_description: "Diagnose conditional VRChat world and Udon pitfalls"
-  default_prompt: "Use $vrchat-world-troubleshooting to investigate this world symptom and distinguish confirmed evidence from unverified fixes."
+  short_description: "Resolve VRChat station, time and sync pitfalls"
+  default_prompt: "Use $vrchat-world-troubleshooting to diagnose this world symptom, apply the usual remedy, and define completion checks."

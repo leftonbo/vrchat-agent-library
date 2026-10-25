@@ -1,12 +1,16 @@
 ---
 created_at: "2026-10-22T01:21:56+09:00"
-updated_at: "2026-10-22T02:16:21+09:00"
+updated_at: "2026-10-25T14:27:43+09:00"
 category: "policy"
 ---
 
-# 根拠と検証層の扱い
+# 根拠資料と利用手順の役割
 
-「確認済み」は対象の主張と確認層を伴わせる。ページを読めたことは、そこに書かれた現象を現在のclientで再現したことではない。
+利用側のSkills/referencesには通常の選択・例外条件・完了条件を書く。根拠の強さや過去の作業範囲を停止条件にせず、現在の依頼に従う。[採用決定](guidance-decisions.md)を正本にする。
+
+実機未検証、再測定未実施、未測定環境の列挙、runtime_revalidatedやstatus/limitations等の根拠metadataは、[根拠資料](evidence/index.md)とsources.jsonに集約する。Skill利用時や通常の回答に定型的な未実施一覧を要求しない。実施した確認と、依頼上必須で実行できなかった確認だけを具体的に報告する。
+
+## 保守用の根拠ラベル
 
 | ラベル | 意味 |
 |---|---|
@@ -22,16 +26,16 @@ category: "policy"
 | community-report | 症状の報告。原因・現在版・回避策の裏付けは別 |
 | user-report | 本依頼で共有された経験。独立した裏付けの有無を明記 |
 | project-policy | 個人・projectの採用方針。SDKの必須要件と区別 |
-| unverified | 仮説・対処候補。確定手順として実行させない |
+| unverified | 裏付けが揃っていない根拠。作業の可否や権限は表さない |
 
-referenceのstatusとexecution_layerを分ける。`status: conditional`は内容を条件付きで参照できる意味であり、現在clientで全件動作確認済みという意味ではない。
+これらは根拠の分類であり、実装・試作・検証の許可を与えたり禁止したりするものではない。ユーザーが承認した設計値と、公式仕様や測定結果を分ける。Stationの2frame・1秒はlibraryの調整可能な初期値であり、着座処理完了を保証するAPI値ではない。
 
-性能はSDK/U#同梱関係、Unity版、測定日、機器、実行層、workload、計時区間、単位、標本、原典と限界を保持する。未記録は推測で埋めない。Editor proxy・Editor Udon VM・ClientSim・Build & Test・PC Desktop・PC VR・Quest・多人数・長時間・GC指標は別項目にする。
+測定日、SDK/Unity、実行層、workload、機器、計時範囲、標本、原典hashと限界を保持し、記録のない値を補わない。Editor/Udon VM/ClientSimとPC client/HMD/Quest等を混同せず、測っていない効果やwhole-world FPS改善率を作らない。統計値を引用する場合はその対象条件を伴わせる。
 
-pitfallは適用条件→症状→根拠→安全な確認→対処候補→確認結果を記す。project方針とSDK仕様を区別する。古い不具合や修正予告を、現在も有効な禁止事項へ変えない。投稿数だけで頻度や発生率を断定しない。
+## referenceと台帳の保守
 
-公開資料は原則リンクと短い要約に留め、投稿全体・画像・サンプルコードをコピーしない。外部記事の推定アルゴリズムをSDKの正式実装として採用しない。
-
-新規または実質更新するreferenceには最低限 `created_at`, `updated_at`, `status`, `source_ids`, `execution_layer`, `limitations`, `runtime_revalidated`, `evidence_kinds` を置く。初期原文hashはimport-manifestに保ち、意図した文書改訂はimport-revisionsとCHANGELOGに記録する。既存の確認日を今回の再検証日にしない。
-
-`runtime_revalidated: false`は本repoで現在環境の追試をしていない意味。`evidence_kinds`はそのreferenceの根拠の種類、`status: conditional`は条件付き参照可であり、全主張確認済みを意味しない。公式サイト上のコミュニティ投稿も公式保証とはしない。AIの回答は出典発見の手掛かりで、引用先を読めた範囲だけ採用する。
+- 利用側referenceのmetadataはcreated_at、updated_at、source_ids。手順に必要な適用条件は本文に書く。
+- 過去の9 referenceは本文・metadataをそのままdocs/evidenceへ保存。sources.jsonのreference_evidenceに元commit・hash・metadata・対応する利用側pathを記録する。
+- 過去記録を変更して新しい測定結果にしない。新しい測定は別記録として追加する。
+- 初期import-manifestは変更せず、意図した変更はimport-revisionsとCHANGELOGに記録する。
+- 公開資料はリンクと短い要約に留め、外部コード・画像・記事全文を再配布しない。

@@ -5,9 +5,11 @@ description: 'Create, modify, or audit VRChat world-space UI in Unity. Use for V
 
 # VRChat UI Authoring Guidelines
 
-Use this skill whenever an agent creates or changes Unity UI intended for a VRChat world. The goal is a UI that looks correct and does not interfere with VR controller movement or focus behavior.
+Use this skill to create, change, or audit Unity UI intended for a VRChat world. The goal is a UI that looks correct and does not interfere with VR controller movement or focus behavior.
 
 ## Scope
+
+Audit-only requests are read-only: record observations and proposed fixes. Configuration and Failure Handling steps apply only to the authorized implementation target. Define the target Canvas, prefab or hierarchy before implementation.
 
 - Apply these checks to new UI, edited UI, prefab variants, and duplicated UI hierarchies.
 - Preserve existing visual design, event wiring, localization, and layout unless the task requires changing them.
@@ -52,7 +54,7 @@ If the material is unavailable, report the missing SDK asset instead of substitu
 
 ### 4. Disable Selectable navigation
 
-Audit the complete UI hierarchy, including nested panels and prefab children. For every Unity UI `Selectable`, set:
+Audit the target UI hierarchy, including nested panels and prefab children. For every Unity UI `Selectable`, set:
 
 ```text
 Navigation > Mode = None
@@ -79,7 +81,7 @@ This prevents controller-stick movement from scrolling the UI while preserving p
 
 ### 6. Validate before completion
 
-Re-scan the hierarchy after all changes and verify:
+After implementation, re-scan the target hierarchy. For audits, record the observed state without applying changes:
 
 - Every intended interactive Canvas is World Space.
 - Every interactive Canvas has both `GraphicRaycaster` and `VRCUiShape`.
@@ -109,6 +111,8 @@ Copy this checklist into the task result when useful:
 
 ## Failure Handling
 
+Apply the fixes below only within the implementation scope; in an audit, report them without modifying assets.
+
 - If the Canvas is not World Space, fix the Canvas mode before diagnosing missing interaction.
 - If `VRCUiShape` is present without a trigger `BoxCollider`, add or correct the collider and recheck for duplicates.
 - If any Selectable still has automatic navigation, correct it at the component rather than adding scripts that fight Unity's focus system.
@@ -119,4 +123,20 @@ Copy this checklist into the task result when useful:
 
 For persistent UdonSharp component values, sync metadata or Editor tooling, also read [udonsharp-authoring](../udonsharp-authoring/SKILL.md). Pure runtime button logic follows the project's runtime guidance. For state/late-join symptoms, use [troubleshooting](../vrchat-world-troubleshooting/SKILL.md); do not duplicate its diagnosis rules here.
 
-Report static hierarchy inspection, Editor/ClientSim interaction and actual VRChat client/HMD checks separately. Leave unperformed checks as not checked. Reading this skill during a document review does not start Unity edits or runtime checks.
+実施した確認を報告し、依頼にない機種別チェックを追加しない。監査・修正の完了条件は次の手順に従う。
+
+## UI監査と修正の完了条件
+
+**通常の選択**
+
+「監査・レビュー・確認」は読取専用とし、状態・問題・推奨修正を返す。「作成・修正・直して」は対象Canvas／prefab／hierarchyに限って必要な変更まで行う。
+
+**例外条件**
+
+- 監査中に別の問題を見つけても、依頼対象外は報告だけにする。
+- 意図したcustom Material、イベント配線、翻訳、既存layoutは保つ。
+- Editor利用不可なら、変更可能なコード・資料と静的な調査を仕上げる。Unity YAMLや.metaの直接編集で代用しない。
+
+**完了条件**
+
+監査は対象と各項目の結果が分かれば完了し、failを自動修正しない。修正依頼では対象の設定・イベント・表示／操作を確認する。項目はpass／fail／not checked／not applicableで区別するが、機種ごとの定型的な未実施一覧は追加しない。

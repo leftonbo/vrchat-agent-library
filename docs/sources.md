@@ -62,3 +62,7 @@ LAB-NULL-T209: VRCWorld-TonboUdonLabs `626f732055ad53ae8eb2dbf33cbf61af46030d95`
 - 共通版には意図したcustom Materialの保持、project承認済みEditor手段、兄弟Skillへの参照、Editor/ClientSimと実client/HMDの確認層分離がある。これらをMassiveMedalPusher版で上書きしない。
 
 「未収録なら取り込む」という依頼に対し、既存Skillを維持して照合結果を記録した。別名・二重copyの追加、両版の自動同期、MassiveMedalPusherや他worldへの変更は行っていない。これは文書内容の確認で、実際のUIやruntime動作の検証ではない。初期取り込み元LOCAL-UIとそのhash台帳は維持する。
+
+## 採用手順と根拠の配置
+
+[17項目の採用](guidance-decisions.md)により、利用側は通常・例外・完了条件を正本とする。測定値・実機未検証の注記・根拠metadataは[根拠資料](evidence/index.md)へ移し、sources.jsonのreference_evidenceで元commit・hash・metadataを保持する。WEB-PLAYEROBJECTは復元完了のAPI契約、LIBRARY-POLICY-20261025は承認されたlibrary方針を表し、両者を測定結果として扱わない。

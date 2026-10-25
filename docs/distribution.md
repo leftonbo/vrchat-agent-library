@@ -33,6 +33,10 @@ planはsource側だけを読み、相対targetとhashをJSONで出力する。�
 - ユーザー領域と新規worldセットアップテンプレートも将来の配布先。前者は同名Skill重複、後者は同梱版固定を整理する。今は変更しない。
 - manifestのprofile noneはSkills/資料（非実行のEditorコードひな形・installerも含む）だけ、coreは2 Editorスクリプト、core-with-unityskillsは3つ。adapterには既存installerが要求するUnitySkills 2.9.1+等の確認が必要。
 - Shared libraryは自動発見される`.agents/skills`へinstallしていない。rootのskills/は原本置き場。同名Skillのoverride/mergeに依存しない。
-- ローカル初期commitのみ作成する。push、remote作成、tag、App project登録、world配布は行わない。
+- commitはユーザーが依頼した範囲で目的別に作成する。push、remote作成、tag、App project登録、world配布はそれぞれの依頼範囲で判断する。
 
 静的検査verify_library.pyはPythonとPyYAMLを使う。plan_copy.py自体は標準ライブラリだけで動く。4 Skillの兄弟リンクとsource台帳を含めて確認し、単独copyで参照先を欠落させない。
+
+## 利用手順と根拠の配布
+
+skills/には利用手順を置き、docs/evidenceの過去記録をSkill本文として配らない。sources.jsonのreference_evidenceには元の実行層・測定日・限界・hashを保持し、既存のprovenance_exportで出典情報として添付する。実機未検証等の注記を利用側referenceのmetadataとして再導入しない。

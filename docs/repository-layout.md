@@ -5,7 +5,8 @@
 | 配置 | 扱い | 内容 |
 |---|---|---|
 | `skills/` | 共有 | 4 Skillの正本、references、Editorコードひな形、単独installer、再利用するテスト |
-| `docs/` | 共有 | 方針・調査一覧・担当表、出典、初期取り込みhashと意図した改訂の台帳 |
+| `docs/` | 共有 | 採用方針・調査条件・担当表、出典、初期取り込みhashと改訂台帳 |
+| `docs/evidence/` | 共有・保守用 | Skill利用側から集約した測定・調査の履歴と根拠metadata |
 | `distribution/` | 共有 | 配置契約・台帳ひな形、読み取り専用plan、静的検査と回帰テスト |
 | `LocalOnly/reviews/` | Git対象外 | 初期取り込み・内容レビューの作業報告。2026-10-22の旧報告を保持 |
 | `LocalOnly/validation/` | Git対象外 | 日時・実行環境に依存する検証出力 |
@@ -29,4 +30,4 @@ python -X utf8 -B distribution/scripts/plan_copy.py --profile core
 
 検査結果を保存する場合は `LocalOnly/validation/` に置く。validatorとそのテストfixtureのコピーはローカル資料・作業フォルダを対象外にする。共有対象だけをcloneした状態でも検査できるように保つ。
 
-これらはファイル構造・hash・metadata・参照・配布planの検証。Unity import/C#・U# compile、Editor/ClientSim、実client/HMD/Quest、多人数・長時間、実copy/update/rollback、Codex実triggerの確認とは別。Stationや時刻等の未検証事項は各referenceと調査一覧に保持する。
+これらはファイル構造・hash・metadata・参照・配布planの検証。過去の測定環境・確認範囲はdocs/evidenceとsources台帳に保持し、利用側referenceには手順と適用条件を置く。

@@ -1,33 +1,33 @@
 ---
-created_at: "2026-10-22T01:21:56+09:00"
-updated_at: "2026-10-22T02:16:21+09:00"
-status: "conditional"
-measured_at: "2026-09-25T17:05:32+09:00"
-runtime_revalidated: false
-evidence_kinds: ["local-measurement-record"]
-source_ids: ["LAB-MEMBER"]
-execution_layer: "historical-editor-udon-vm"
-limitations: ["No client/HMD/Quest measurement", "GC allocation and collection counts unmeasured"]
+created_at: '2026-10-22T01:21:56+09:00'
+updated_at: '2026-10-25T14:27:43+09:00'
+source_ids:
+- LAB-MEMBER
+- LAB-SHARED
+- LAB-INTERDATA
+- LIBRARY-POLICY-20261025
 ---
 
-# メンバー公開範囲とUdon間の境界
+# Udon最適化の方式選択
 
-## 原典・環境
+## 性能最適化の採否
 
-原典固定snapshot: VRCWorld-TonboUdonLabs `dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337`。以下の測定日は原典の記録で、本repoでの再測定日ではない。
+**通常の選択**
 
-LAB-MEMBER: TonboUdonLabs `Documents/Reports/2026-09-25-udon-performance-member-cost.md`。測定2026-09-25 17:05:32 JST。Unity 2022.3.22f1 / Worlds SDK 3.10.5同梱U#、Windows Editorの実Udon VM。PC clientでの測定ではない。原典に機器条件がある場合はそこを参照し、今回の要約で未記録の値を補わない。
+- 新規の一般処理は、型付きの引数・戻り値と読みやすい責務分担を優先する。
+- 高頻度処理は、既にある結果・tableの再利用、外部Udon往復の削減、共有bufferの順で検討する。
+- 共有bufferを採用する場合、固定構造の数値列は型付き配列を既定にする。DataListは異種値・動的構造が必要な場合に使う。
+- Dictionaryのintキーは既存の安定IDがある場合に使う。速度のためだけに毎回stringからIDへ変換しない。
+- 一括化は通知・準備・受け手処理・結果回収を含む全体費用が減る場合に採用する。
 
-52ケース、N=1000、2 run、各5 warmupと30採用バッチ、3120行。Stopwatchで反復区間を測り、検索・CSV・ログ・UIは区間外。全行checksum一致という原典記録がある。
+**例外条件**
 
-## 設計へ使える観測
+既存の抽象化、setterの検査・通知、再入、複数呼出し元によるbuffer競合を壊す方式は採用しない。少数の呼出しに共有状態やcache無効化機構を追加して複雑にしない。具体的な速度順は対象workloadの比較を優先する。
 
-- 同一Behaviour内public/privateの直接アクセス差は本条件で大きく識別されなかった。Custom Event検索対象の広さと外部境界は別問題。
-- 代表表では外部methodが同一Behaviourの約2.67〜5.44倍、外部fieldのread/writeが約1.65/2.13倍、外部propertyは約4倍。すべて1000回batch中央値の比較で、用途別の呼び出し形式が異なる。
-- ref/staticに常に性能上の優位があるとは確認されていない。boolの時間測定からGCゼロやboxing件数は結論できない。
+**完了条件**
 
-## 適用判断
+対象処理の結果・副作用・順序を維持する。性能改善の依頼では同条件の前後比較で効果を示し、効果がなければ複雑な最適化を残さない。設計助言の依頼では、推奨方式と選択理由を明示し、測定のためだけに依頼外のUnity操作を始めない。
 
-外部往復が頻発する箇所を候補にし、既存の計算結果保持、table参照、責任分担を保った回数削減を検討する。private化だけでネットワークeventを壊したり、すべてを1つのBehaviourへ統合しない。
+## メンバーと境界
 
-`ms/batch`と`μs/op`を混同しない。raw/baseline差分、median/p95、引数・戻り値・公開method数・生成コードを揃えない比較には使わない。SDK/U#更新、呼び出し形式・workload・platform変更時に再検証する。
+public/privateはAPIの公開範囲で決める。private化だけを性能対策にせず、network/custom eventの公開入口を保つ。外部field・property・methodを変更するときは、setterの検査、通知、同期、保存を残す。ref/staticやboolを採用する理由を、命令数やGCの思い込みだけにしない。

@@ -1,35 +1,26 @@
 ---
-created_at: "2026-10-22T01:21:56+09:00"
-updated_at: "2026-10-22T02:16:21+09:00"
-status: "conditional"
-measured_at: "2026-10-01T21:21:00+09:00"
-runtime_revalidated: false
-evidence_kinds: ["user-provided-client-export-record"]
-source_ids: ["LAB-PERSISTENCE"]
-execution_layer: "historical-user-provided-vrchat-client-export"
-limitations: ["Client version and platform unrecorded", "No universal field limit established", "No current runtime retest"]
+created_at: '2026-10-22T01:21:56+09:00'
+updated_at: '2026-10-25T14:27:43+09:00'
+source_ids:
+- LAB-PERSISTENCE
+- WEB-PLAYEROBJECT
+- LIBRARY-POLICY-20261025
 ---
 
-# PlayerObject Persistenceの保存・復元観測
+# PlayerObjectの保存設計と復元
 
-## 原典と適用条件
+## Persistenceの配列化
 
-原典固定snapshot: VRCWorld-TonboUdonLabs `dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337`。以下は提供済みexportの記録で、本repoでの再試験ではない。
+**通常の選択**
 
-TonboUdonLabs `Documents/Reports/2026-10-01-playerobject-persistence.md` と現行showcase内の実client結果。原典固定commitとhashはsource ID LAB-PERSISTENCE。Unity 2022.3.22f1 / SDK 3.10.5。利用者提供の2026-10-01 21:21 JSTのRejoin後exportで、client版・platform・人数・退出前待機時間は未記録。
+既存の保存形式は保持する。新規設計では、独立した少数の値は名前付きfield、同型で繰り返すデータは配列にする。性能資料だけを理由に全fieldを配列へ詰めない。
 
-## 原典にある観測
+保存不具合は、まず復元完了前の上書き、owner、同期と保存の設定、保存対象と実際の値を確認する。PlayerObjectの保存値は `OnPlayerRestored` 後に読み書きする。
 
-200ケース中146が全値保持、54が全値既定値。固定長18型で境界を観測したが、値幅から得た式は今回の観測との一致であり内部保存形式の証明ではない。string/VRCUrl/JSONとint[]/long[]は配置した範囲で保持され、上限を発見した結果ではない。
+**例外条件**
 
-使用量APIはPlayerObject全体の値で、ケース別費用でもクラウド保存完了通知でもない。int[]等の1フィールド内要素数と、配列フィールド数の上限を混同しない。
+同型fieldの増加が保守上の問題になった場合、または対照比較でfield構成が保存問題に関係した場合は配列へまとめる。既存データがある場合は旧形式の読込・新形式への移行・version判定を同じ変更に含める。
 
-## 利用時の確認
+**完了条件**
 
-復元されない値について、型、同期フィールド構成、1フィールド対照、退出/再入室、送信と保存の観測を分ける。OnPostSerialization成功や更新待ちFalseだけでクラウド保存済みとしない。Editor/ClientSimの値を実client保持の結果へ混ぜない。
-
-安全策として配列化を検討する場合も、参照・型・既存保存データの移行と実client roundtripを別に確認する。観測だけから全worldへ「変数は最大N個」「必ず配列にすれば安全」という規約を作らない。
-
-## 履歴と未確認
-
-現在の200ケースの原典と`Documents/Archived/`の旧構成は区別する。旧メニュー操作は現在の手順として転載しない。今回は既存記録の取り込みで、TSV再解析・クラウド再試験・現在client再現は行っていない。
+通常改修では既存の型・参照・保存形式を維持する。保存形式を変える場合は、旧データ・初回の既定値・保存と再読込の経路を確認する。保存／復元不具合の修正では依頼の再入室条件を受入条件にする。使用量表示や送信成功だけを保存完了の判定にしない。

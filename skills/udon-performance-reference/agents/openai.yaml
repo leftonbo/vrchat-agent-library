@@ -1,4 +1,4 @@
 interface:
   display_name: "Udon Performance Reference"
-  short_description: "Compare Udon optimization choices with bounded evidence"
-  default_prompt: "Use $udon-performance-reference to assess this optimization against recorded workloads and identify what remains unmeasured."
+  short_description: "Choose Udon optimizations and completion checks"
+  default_prompt: "Use $udon-performance-reference to choose an optimization approach, handle its exceptions, and define completion checks."

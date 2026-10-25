@@ -1,3 +1,10 @@
+---
+created_at: '2026-10-22T01:21:56+09:00'
+updated_at: '2026-10-25T14:27:43+09:00'
+source_ids:
+- LOCAL-AUTHORING
+---
+
 # 操作例
 
 ## Unity Editor

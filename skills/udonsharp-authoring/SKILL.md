@@ -9,7 +9,7 @@ Modern Edit-mode authoring stores values on the persistent **C# UdonSharpBehavio
 
 ## Scope and related work
 
-The source/Editor findings imported here were checked on 2026-10-20 with SDK 3.10.5 / Unity 2022.3.22f1. They are historical evidence, not a current-environment test; inspect the installed SDK when versions differ. See [current-source findings](references/current-sdk.md).
+For SDK internals, read only the paths relevant to the current operation in [SDK authoring checks](references/current-sdk.md). Use the SDK-version procedure below; a version difference alone does not require an SDK-wide investigation.
 
 This skill owns serialized authoring, cache preservation and Editor tools. [Troubleshooting](../vrchat-world-troubleshooting/SKILL.md) owns client symptoms/restore/network lifecycle; [performance reference](../udon-performance-reference/SKILL.md) owns measurement-based optimization choices; [UI guidelines](../vrchat-ui-authoring-guidelines/SKILL.md) owns Canvas/component configuration. Load these only when that work is involved. Pure runtime gameplay code alone does not require this authoring workflow.
 
@@ -30,7 +30,7 @@ Requires Unity 2022.3+ and an installed/resolved modern VRChat Worlds SDK. This 
 1. Verify project/Editor, active scene or Prefab Mode, dirty state and Git diff. Wait for compilation; stay in Edit mode. Disable Prefab Mode Auto Save for reviewable operations.
 2. If the UnitySkills adapter is installed, discover `tonbo_udon_add`, `tonbo_udon_edit`, `tonbo_udon_audit`, `tonbo_udon_cleanup`, `tonbo_udon_apply_declared_sync` through the UnitySkills schema. Prefer the guarded add/edit endpoints over generic component/property tools for UdonSharp. With the core-only profile, use the guarded Editor menu/API described in [usage](references/usage.md); the adapter endpoints are absent.
 3. Custom Editor tools call `TonboWorkshop.UdonAuthoring.UdonSharpAuthoring.Add` / `Edit`. They use SDK setup, Undo and the C# SerializedObject directly, and check that backing variables/settings did not change. Do not subsequently call CopyProxyToUdon. These APIs do not intercept arbitrary third-party tools or fix SDK-wide behavior.
-4. Audit the affected scope after editing; inspect warnings. Save only the intended scope after reviewing the diff. Compilation, Editor tests and actual VRChat client behavior are separate evidence layers.
+4. Audit the affected scope after editing; inspect warnings. Save only the intended scope after reviewing the diff. Record the checks performed for the requested operation.
 
 Do not edit hidden backing/program/migration/Odin fields through a generic property endpoint. Complex arrays/jagged fields require a typed callback and field-specific roundtrip verification. `SyncMethod` is not a pure getter; its setter can change other UdonBehaviours on the same GameObject. See [current-source findings](references/current-sdk.md), especially the SDK 3.10.5 Manual + NoVariableSync bug. Do not globally replace NoVariableSync with None: their network-event semantics differ.
 
@@ -54,3 +54,20 @@ Clean original prefab assets in **Prefab Mode first**, then variants/nested asse
 For a project-wide pass, enumerate scene/prefab assets and process explicit scopes; do not open/replace dirty scenes automatically. Audit/cleanup uses only loaded contents; it does not silently migrate or rewrite every asset in the project. Temporary evidence goes in ignored `LocalOnly`/`Library`, temporary Editor harnesses in `Editor/LocalOnly` and out of Assets afterward.
 
 Run `scripts/check_editor_sources.py <project>/Assets` when authoring/reviewing Editor tools. Findings are conservative review prompts, not a C# control-flow proof; inspect Play/build/upgrade guards. Current SDK behavior takes precedence over old prose in installed skills or web docs.
+
+## SDK版が違う場合
+
+**通常の選択**
+
+SDK版は作業開始時に読む。通常のruntimeコード追加・変更は、対象projectでのcompileを基本とし、版が違うだけでSDK全体の調査を始めない。
+
+**例外条件**
+
+- 永続UdonSharpの追加・編集用Editor工具を変える場合は、追加APIと保存値の正本に関係する分岐を読む。
+- 同期modeの保存を変える場合は、属性と保存されたmodeを扱う経路を読む。
+- cache cleanup・旧データ移行では、データversion・marker・proxy/backing・Prefab継承に関係する分岐を確認する。未対応形式は保持し、読取監査に留める。
+- 対象版で既存工具が失敗する場合は、依頼範囲内で互換対応を行い、影響しないSDK領域まで調べない。
+
+**完了条件**
+
+通常変更はcompileと対象動作の確認で完了する。内部保存を扱う変更は、対象値・参照・同期mode・Prefab差分の意図しない変更がなく、保存／再読込後にも維持されることを確認する。知らない形式を削除して警告を消すことはしない。

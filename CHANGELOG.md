@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 承認された17項目を通常・例外・完了条件へ具体化。Stationの復元2frame・失敗復旧1秒等の設計値を明示し、UI監査と修正、SDK版差の確認範囲を整理。
+- Skill利用側の実機未検証等の反復注記と測定履歴をdocs/evidenceへ集約。元commit・hash・metadataをsources台帳に保持し、利用側referenceの検証契約を軽量化。
+
 - MassiveMedalPusherのUI Skillを固定commitで照合し、共通repoに既存収録済みであることと両版の差分を出典台帳に記録。重複取り込み・上書き・world配布は行わない。
 
 - T209の固定commitを根拠に、型・有効性の意味を優先したnullチェックの選択指針を追加。生成命令数、過去Editor実測、未測定の実clientを区別し、IsValidから暗黙boolへの一括置換は推奨しない。

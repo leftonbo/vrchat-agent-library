@@ -1,37 +1,22 @@
 ---
 created_at: "2026-10-22T01:21:56+09:00"
-updated_at: "2026-10-25T13:29:57+09:00"
+updated_at: "2026-10-25T14:27:43+09:00"
 category: "research"
-status: "review-pending"
+status: "active"
 ---
 
-# 調査一覧と保留事項
+# 追加調査を始める条件と閉じる条件
 
-## 文書/原典で確認できた項目
+現在の通常手順は[採用決定](guidance-decisions.md)と各Skillに置く。過去の実験をしていないという作業記録は[根拠資料](evidence/index.md)へ集約し、将来の依頼を制限する指示にしない。
 
-| 項目 | 確認層 | 配置 |
-|---|---|---|
-| UI/authoringの初期原本一致と今回の改訂 | 初期hashは固定、意図した改訂は別台帳 | [初期台帳](import-manifest.json)・[改訂台帳](import-revisions.json) |
-| Udonのnullチェック3方式 | SDK 3.10.5の生成コード・過去Editor実測。実client未測定 | [T209](../skills/udon-performance-reference/references/null-checks-t209.md) |
-| 性能3実験とPersistence記録 | 既存ローカル資料・保存済み測定記録 | [performance](../skills/udon-performance-reference/SKILL.md)・[Persistence](../skills/vrchat-world-troubleshooting/references/playerobject-persistence.md) |
-| 過去のStation水平入場手順 | 2019更新メモの記述確認。現在版未追試 | [Station](../skills/vrchat-world-troubleshooting/references/station-rotation.md) |
-| DataListの安全な取得 | 公式APIの型/添字チェック手段。独自runtimeでの停止は未再現 | [Data Lists](https://creators.vrchat.com/worlds/udon/data-containers/data-lists/) |
-| 時刻APIの型と差分関数 | 公式API資料 | [server-time-wraparound](../skills/vrchat-world-troubleshooting/references/server-time-wraparound.md) |
-| server time周回 | 外部の観測コード/報告。今回の実行確認なし | [server-time-wraparound](../skills/vrchat-world-troubleshooting/references/server-time-wraparound.md) |
-| late joinのイベント非再生、callbackの適用時点 | 公式資料 | [networking-lifecycle](../skills/vrchat-world-troubleshooting/references/networking-lifecycle.md) |
-| serializationとeventの到着順 | 元コードに対する公開回答 | [networking-lifecycle](../skills/vrchat-world-troubleshooting/references/networking-lifecycle.md) |
+| 項目 | 現行の選択 | 追加調査を始める条件 | 閉じる条件 |
+|---|---|---|---|
+| null判定 | Unityオブジェクトは暗黙bool、他の有効性確認は型の契約に従う | 型固有のcompile失敗、参照寿命の不具合、速度比較の依頼 | 対象型・入力の結果、依頼された比較が揃う |
+| Station | 水平入場→着座後に復元、初期値2frame・失敗復旧1秒 | 対象座席で姿勢・Yaw・復元・車両運動に問題が残る | その座席の入場・退出・連続操作の条件を満たす |
+| server time | 秒timestamp＋差分API、永続期限はUTC日時 | 単位やclockの契約が異なる既存protocol、期限の不具合 | 起点・単位・判定主体が決まり、対象の境界で分岐が正しい |
+| Start前callback | 冪等なローカル初期化、最新状態を準備後に反映 | 特定構成で初期化前の受信が破綻する | Start/callback両順序で同じ状態になる |
+| Start送信 | 準備済みownerが送信、通常は待ちを付けない | 対象構成で初期送信の不具合を切り分けた | 新規・途中参加に必要な状態が復元できる |
+| string同期配列 | 新規配列の未使用要素を空文字で初期化 | nullを持つ既存protocolや同期不具合 | 型・要素・同期設定・ownerを切り分け、対象症状を説明できる |
+| Persistence | 既存形式を維持し、復元完了後に読み書き | 保存形式の変更依頼、field構成に関係する保存問題 | 移行と保存／再読込の必要条件を満たす |
 
-## 現在版の再現/回避策を確認していない項目
-
-| ID | 項目 | 次の確認 |
-|---|---|---|
-| NULL-CLIENT | T209の型・破棄済み入力を実clientへ適用する場合 | 保護ヒープでの結果・例外有無を先に確認し、必要なら同じworkloadで再測定。System.Object / VRCPlayerApi / proxy型へ順位を転用しない |
-| STATION-TILT | X/Z傾斜と水平入場の現在版での効果（過去資料あり） | Station/Enter/親の回転と修正時点を分け、実client/VR/remoteで対照比較 |
-| TIME-WRAP | 現SDK/clientの周回境界と差分API | 正負の境界、起点共有、長時間範囲。外部記事の推定値をcopyしない |
-| NET-EARLY | Start/OnEnable前の同期callback | build1539/1544の報告を現在clientで再現できるか |
-| NET-START | Start時送信の古い回帰 | 修正履歴と現在最小再現。固定1frame待ちの常設化は保留 |
-| ARRAY-NULL | string同期配列のnull要素 | 原投稿は提案のみ。[原投稿](https://ask.vrchat.com/t/is-array-cannot-be-synced/22863)のコード表記崩れ/解決未確認につき確定手順へ採用しない |
-
-調査は公式資料、VRChat Feedbackの原投稿、投稿者自身の観測記事、Askの元スレッドを使用。検索で見つかっただけのページは採用しない。初期調査では水平化の直接資料が未発見だったが、補足会話で提供されたURLから2019年更新メモの手順を今回確認した。現在clientでの独立した追試資料は未確認。関連するY回転/Tracking Control報告は同一原因にまとめていない。
-
-今回の範囲はsource調査と内容作成。候補の実験を自動実行しない。調査候補を全worldの禁止事項や更新義務にしない。
+現在の依頼が実装・比較検証を含む場合は、その範囲で上の調査まで進める。資料にある過去の範囲を理由に、既に許可された作業の確認を取り直さない。

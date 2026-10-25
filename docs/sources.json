@@ -447,6 +447,266 @@
         ],
         "action": "Record presence and differences only; no duplicate import, skill overwrite, consumer update or Unity validation."
       }
+    },
+    {
+      "id": "LIBRARY-POLICY-20261025",
+      "kind": "user-approved-library-policy",
+      "approved_at": "2026-10-25T14:27:43+09:00",
+      "decision_record": "docs/guidance-decisions.md",
+      "scope": "User approved all 17 guidance decisions and moving repeated device-test notices to source records.",
+      "note": "Station restoreDelayFrames=2 and entry timeout=1 second are adopted configurable design defaults, not API timing guarantees."
+    },
+    {
+      "id": "WEB-PLAYEROBJECT",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/udon/persistence/player-object/",
+      "checked_at": "2026-10-25",
+      "title": "PlayerObject",
+      "scope": "Read during the approved proposal: use OnPlayerRestored before accessing persistent PlayerObject values."
+    }
+  ],
+  "reference_evidence": [
+    {
+      "reference": "skills/udon-performance-reference/references/interdata-t174.md",
+      "record": "docs/evidence/udon-performance-reference/references/interdata-t174.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "af79242412ac30d7ebc8e8581e711435d8ee3b04e7caffe131af44069bff118a",
+      "metadata": {
+        "created_at": "2026-10-22T01:21:56+09:00",
+        "updated_at": "2026-10-22T02:16:21+09:00",
+        "status": "conditional",
+        "measured_at": "2026-10-21T07:15:40+09:00",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "local-measurement-record"
+        ],
+        "source_ids": [
+          "LAB-INTERDATA"
+        ],
+        "execution_layer": "historical-editor-udon-vm",
+        "limitations": [
+          "No new client measurement",
+          "State timing excludes receiver notification and scheduling",
+          "GC not measured"
+        ]
+      }
+    },
+    {
+      "reference": "skills/udon-performance-reference/references/member-access.md",
+      "record": "docs/evidence/udon-performance-reference/references/member-access.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "f1802758589ba37b1e3e72af64acb0a85cf8ce2ba0c6ffe5a1fc06b4c65bc5f2",
+      "metadata": {
+        "created_at": "2026-10-22T01:21:56+09:00",
+        "updated_at": "2026-10-22T02:16:21+09:00",
+        "status": "conditional",
+        "measured_at": "2026-09-25T17:05:32+09:00",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "local-measurement-record"
+        ],
+        "source_ids": [
+          "LAB-MEMBER"
+        ],
+        "execution_layer": "historical-editor-udon-vm",
+        "limitations": [
+          "No client/HMD/Quest measurement",
+          "GC allocation and collection counts unmeasured"
+        ]
+      }
+    },
+    {
+      "reference": "skills/udon-performance-reference/references/null-checks-t209.md",
+      "record": "docs/evidence/udon-performance-reference/references/null-checks-t209.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "d367453899b7ca5142b9b3e89c6b323f24011944877470e0a0c3eacc5da51261",
+      "metadata": {
+        "created_at": "2026-10-25T13:29:57+09:00",
+        "updated_at": "2026-10-25T13:29:57+09:00",
+        "status": "conditional",
+        "source_ids": [
+          "LAB-NULL-T209"
+        ],
+        "execution_layer": "historical-editor-udon-vm",
+        "measured_at": "2026-10-24T19:33:00+09:00",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "local-measurement-record",
+          "source-inspected"
+        ],
+        "limitations": [
+          "SDK 3.10.5 / Unity 2022.3.22f1",
+          "No current client/HMD/Quest/multiplayer/GC test",
+          "System.Object, VRCPlayerApi and UdonSharp proxy types not benchmarked",
+          "Reported timings include loop and array access"
+        ]
+      }
+    },
+    {
+      "reference": "skills/udon-performance-reference/references/shared-data-and-dictionary.md",
+      "record": "docs/evidence/udon-performance-reference/references/shared-data-and-dictionary.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "0cbc98e7cfac65bf60a3fba4b8eef3cb70a68680909eff356622b18eaa90dcd8",
+      "metadata": {
+        "created_at": "2026-10-22T01:21:56+09:00",
+        "updated_at": "2026-10-22T02:16:21+09:00",
+        "status": "conditional",
+        "measured_at": "2026-09-25",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "local-measurement-record"
+        ],
+        "source_ids": [
+          "LAB-SHARED"
+        ],
+        "execution_layer": "historical-editor-udon-vm-and-pc-desktop-separated",
+        "limitations": [
+          "Initialization break-even and GC unmeasured",
+          "No VR/Quest/multiplayer result"
+        ]
+      }
+    },
+    {
+      "reference": "skills/udonsharp-authoring/references/current-sdk.md",
+      "record": "docs/evidence/udonsharp-authoring/references/current-sdk.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "ad2aca8ed3cd4d4e7aaf6c4ea6ea1f5e88193d217a1a5401f0326e913c971f39",
+      "metadata": {
+        "created_at": "2026-10-22T01:21:56+09:00",
+        "updated_at": "2026-10-22T02:15:04+09:00",
+        "status": "conditional",
+        "source_ids": [
+          "LOCAL-AUTHORING"
+        ],
+        "execution_layer": "historical-sdk-source-and-editor-tests",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "source-inspected",
+          "historical-editor-test-record",
+          "project-policy"
+        ],
+        "limitations": [
+          "SDK 3.10.5 / Unity 2022.3.22f1 only",
+          "No new Editor or client test in this review"
+        ]
+      }
+    },
+    {
+      "reference": "skills/vrchat-world-troubleshooting/references/networking-lifecycle.md",
+      "record": "docs/evidence/vrchat-world-troubleshooting/references/networking-lifecycle.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "9659e1dcfa4758728c3ea30442319aa9383e90894f571fe9d0e84b6eb7fb896d",
+      "metadata": {
+        "created_at": "2026-10-22T01:21:56+09:00",
+        "updated_at": "2026-10-22T02:16:21+09:00",
+        "status": "conditional",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "documented",
+          "community-primary-response",
+          "historical-community-reproduction"
+        ],
+        "source_ids": [
+          "WEB-LATEJOIN",
+          "WEB-NETCOMP",
+          "WEB-NET-ORDER",
+          "WEB-NET-EARLY",
+          "WEB-NET-START"
+        ],
+        "execution_layer": "official-documents-and-versioned-community-reports",
+        "limitations": [
+          "Historical reports are not verified current regressions",
+          "No multiplayer test in this import"
+        ]
+      }
+    },
+    {
+      "reference": "skills/vrchat-world-troubleshooting/references/playerobject-persistence.md",
+      "record": "docs/evidence/vrchat-world-troubleshooting/references/playerobject-persistence.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "c42dc4b0ce71edc1f047347bf5d043d1942b6980c34eb506dc2230df40e3ad3b",
+      "metadata": {
+        "created_at": "2026-10-22T01:21:56+09:00",
+        "updated_at": "2026-10-22T02:16:21+09:00",
+        "status": "conditional",
+        "measured_at": "2026-10-01T21:21:00+09:00",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "user-provided-client-export-record"
+        ],
+        "source_ids": [
+          "LAB-PERSISTENCE"
+        ],
+        "execution_layer": "historical-user-provided-vrchat-client-export",
+        "limitations": [
+          "Client version and platform unrecorded",
+          "No universal field limit established",
+          "No current runtime retest"
+        ]
+      }
+    },
+    {
+      "reference": "skills/vrchat-world-troubleshooting/references/server-time-wraparound.md",
+      "record": "docs/evidence/vrchat-world-troubleshooting/references/server-time-wraparound.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "a1675cceb86b5e9a38b0c0c6c877f27c1829ef1714cc79b23a68b4e9b7cd15cc",
+      "metadata": {
+        "created_at": "2026-10-22T01:21:56+09:00",
+        "updated_at": "2026-10-22T02:16:21+09:00",
+        "status": "conditional",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "documented",
+          "community-reproduction",
+          "community-report",
+          "user-report"
+        ],
+        "source_ids": [
+          "USER-TIME",
+          "WEB-API",
+          "WEB-TIME-PHI",
+          "WEB-TIME-REPORT",
+          "WEB-TIME-DOCREQUEST",
+          "WEB-NETCOMP"
+        ],
+        "execution_layer": "official-documentation-and-external-observation",
+        "limitations": [
+          "Current client wrap and delta behavior not retested",
+          "Internal algorithm and unlimited elapsed-time horizon not guaranteed"
+        ]
+      }
+    },
+    {
+      "reference": "skills/vrchat-world-troubleshooting/references/station-rotation.md",
+      "record": "docs/evidence/vrchat-world-troubleshooting/references/station-rotation.md",
+      "archived_from_commit": "05717148ed2f3906f4ad6be2734f521914504a0c",
+      "archived_normalized_sha256": "da9f0f32a0b19d2b177d910b03b322c4bf55ed83f5d85b9448242d2a6a1548f3",
+      "metadata": {
+        "created_at": "2026-10-22T01:21:56+09:00",
+        "updated_at": "2026-10-22T02:16:21+09:00",
+        "status": "conditional",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "user-report",
+          "historical-community-note",
+          "community-reproduction",
+          "community-report"
+        ],
+        "source_ids": [
+          "USER-STATION",
+          "WEB-STATION",
+          "WEB-STATION-TWIST",
+          "WEB-STATION-POSE",
+          "WEB-STATION-LEGACY",
+          "WEB-STATION-REDESIGN",
+          "CHAT-STATION"
+        ],
+        "execution_layer": "documents-and-community-reports-only",
+        "limitations": [
+          "Historical workaround is documented, but current client effectiveness is unverified",
+          "No Unity/client/HMD test"
+        ]
+      }
     }
   ]
 }
