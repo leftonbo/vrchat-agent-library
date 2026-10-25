@@ -41,6 +41,10 @@ UIはHotPlateと新規worldセットアップテンプレートで一致。autho
 
 licenseの新規付与は行っていない。自作Skillと同梱コードはそのまま取り込み、外部汎用Skillsは取り込まない。外部ページはリンクと独自要約だけとし、コード/画像/記事全文を配布しない。
 
+## T209 nullチェックの追加
+
+LAB-NULL-T209: VRCWorld-TonboUdonLabs `626f732055ad53ae8eb2dbf33cbf61af46030d95` の `Documents/Reports/2026-10-24-udon-null-check-t209.md` と保存証跡。測定は2026-10-24のSDK 3.10.5 / Unity 2022.3.22f1 Editor Udon VM。保存commitと実験開始時の基点を区別する。今回の共通repo作業は原典読取・hash照合であり、再解析・再測定ではない。[指針と限界](../skills/udon-performance-reference/references/null-checks-t209.md)。
+
 ## レビュー時の追記
 
 - WEB-STATION-LEGACY: [VRChat 技術メモ帳: VRC_Station](https://vrcworld.wiki.fc2.com/wiki/VRC_Station)。最終更新表示2019-09-02。水平入場→傾ける手順を記した過去資料。現在版での回避効果は未検証。

@@ -367,6 +367,59 @@
         "AI synthesis is not runtime evidence",
         "Sample code and fixed two-frame delay not adopted"
       ]
+    },
+    {
+      "id": "LAB-NULL-T209",
+      "kind": "local-git-snapshot",
+      "repository": "VRCWorld-TonboUdonLabs",
+      "snapshot_commit": "626f732055ad53ae8eb2dbf33cbf61af46030d95",
+      "checked_at": "2026-10-25T13:29:57+09:00",
+      "hash_basis": "git-blob-at-snapshot; working text normalized match checked",
+      "experiment_id": "UDON-NULL-T209",
+      "measured_at": "2026-10-24T19:33:00+09:00",
+      "files": [
+        {
+          "path": "Documents/Reports/2026-10-24-udon-null-check-t209.md",
+          "sha256": "418f720fd816204b5505e371bd8e81918302c534b6fb43cd35089a597c5ed337",
+          "normalized_sha256": "418f720fd816204b5505e371bd8e81918302c534b6fb43cd35089a597c5ed337"
+        },
+        {
+          "path": "Documents/Reports/2026-10-24-udon-null-check-t209/assembly-summary.csv",
+          "sha256": "f1e30995ef2e99effbc7068ef2b60bef48ba6dbcba388050416cffb4f0d3001d",
+          "normalized_sha256": "f1e30995ef2e99effbc7068ef2b60bef48ba6dbcba388050416cffb4f0d3001d"
+        },
+        {
+          "path": "Documents/Reports/2026-10-24-udon-null-check-t209/comparisons.csv",
+          "sha256": "48655f12f705f50c2a7916bad006c13305947e929b8140586200a77a741a1f04",
+          "normalized_sha256": "48655f12f705f50c2a7916bad006c13305947e929b8140586200a77a741a1f04"
+        },
+        {
+          "path": "Documents/Reports/2026-10-24-udon-null-check-t209/validation.json",
+          "sha256": "6b0777af66e1cc4b4c1b02fc6510b77c7ee52fb4aa016879bc47059675adac74",
+          "normalized_sha256": "6b0777af66e1cc4b4c1b02fc6510b77c7ee52fb4aa016879bc47059675adac74"
+        },
+        {
+          "path": "Documents/Reports/2026-10-24-udon-null-check-t209/session-1/validation.json",
+          "sha256": "be0554b77c0ba163c68108c02af64a69f205edfef5a753703161b0ac24b0a0fe",
+          "normalized_sha256": "be0554b77c0ba163c68108c02af64a69f205edfef5a753703161b0ac24b0a0fe"
+        },
+        {
+          "path": "Documents/Reports/2026-10-24-udon-null-check-t209/provenance.json",
+          "sha256": "ffe3dad37580cb40899efa56182c6865d0b11f0f6fac287de5067b5977f67439",
+          "normalized_sha256": "ffe3dad37580cb40899efa56182c6865d0b11f0f6fac287de5067b5977f67439"
+        },
+        {
+          "path": "Documents/Reports/2026-10-24-udon-null-check-t209/raw-editor.csv",
+          "sha256": "7799a9a1d527f3b0730c307bc25edfaae55c813228490f0587cfd3147c042a5a",
+          "normalized_sha256": "ed7f1e8e688f20609ccf096fee2b7ce66f6e930d893db163ea4f96cb4a0dc892"
+        },
+        {
+          "path": "Documents/Reports/2026-10-24-udon-null-check-t209/session-1/raw-editor.csv",
+          "sha256": "33aeaadf0553eeeba0086916187e60b4ceae659247df85c39cf46b80e6a9c547",
+          "normalized_sha256": "31e23fcdb419b64f524c351dfbae3c3ae5af5182f70c6a1baa6fb24fb2278a60"
+        }
+      ],
+      "note": "Read the committed report and saved evidence. No Unity/client rerun or raw-data reanalysis in this library task. Measurement base dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337 differs from the committed result snapshot."
     }
   ]
 }

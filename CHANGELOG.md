@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- T209の固定commitを根拠に、型・有効性の意味を優先したnullチェックの選択指針を追加。生成命令数、過去Editor実測、未測定の実clientを区別し、IsValidから暗黙boolへの一括置換は推奨しない。
+
 ## 0.1.0 — initial local version (2026-10-25)
 
 - レビュー済みの4 Skill・出典台帳・配布設計を初期版として採用し、ローカル初期commitを作成。

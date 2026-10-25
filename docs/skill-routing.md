@@ -7,7 +7,7 @@
 | Canvas/Selectable/ScrollRectの制作・監査 | [UI](../skills/vrchat-ui-authoring-guidelines/SKILL.md) | 永続UdonSharp設定・Editor工具も変更する場合にauthoring |
 | 永続C#値・backing・cache・Prefab同期metadata | [authoring](../skills/udonsharp-authoring/SKILL.md) | clientの復元・network症状はtroubleshooting |
 | Station/負の時刻/restore/late joinの切り分け | [troubleshooting](../skills/vrchat-world-troubleshooting/SKILL.md) | authoring変更が必要ならauthoring、Canvas設定ならUI |
-| 呼び出し境界・共有参照・Dictionaryの費用比較 | [performance](../skills/udon-performance-reference/SKILL.md) | 同期/保存の正しさはtroubleshooting、Editor変更はauthoring |
+| 呼び出し境界・共有参照・Dictionary・null判定の費用比較 | [performance](../skills/udon-performance-reference/SKILL.md) | 同期/保存の正しさはtroubleshooting、Editor変更はauthoring |
 | 通常のruntimeゲーム処理 | 対象projectのruntime手順 | 上記の問題が発生する場合だけ該当Skill |
 
 初期化・同期・副作用に関する短い注意は担当間の接点として残す。具体手順や測定表は各担当referenceに集約する。共有参照は同一client内の機構でありnetwork同期の代替ではない。

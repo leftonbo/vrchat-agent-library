@@ -1,6 +1,6 @@
 ---
 name: udon-performance-reference
-description: Evaluate Udon optimization choices against recorded TonboUdonLabs measurements and their workload limits. Use for cross-Behaviour calls, shared arrays or DataLists, dictionary keys, public/private member costs, ref/static or batching decisions. Read-only reference work by default; not a benchmark runner or general Unity rendering optimizer.
+description: Evaluate Udon optimization choices against recorded TonboUdonLabs measurements and their workload limits. Use for cross-Behaviour calls, shared arrays or DataLists, dictionary keys, public/private member costs, null/validity predicates, ref/static or batching decisions. Read-only reference work by default; not a benchmark runner or general Unity rendering optimizer.
 ---
 
 # Udon performance reference
@@ -9,6 +9,7 @@ description: Evaluate Udon optimization choices against recorded TonboUdonLabs m
 
 | 判断対象 | 読むreference |
 |---|---|
+| nullチェック・暗黙bool・Utilities.IsValidの選択 | [Null checks T209](references/null-checks-t209.md) |
 | 同一/外部Behaviour、公開範囲、property、ref/static、bool/GC | [Member access](references/member-access.md) |
 | 引数1個の共有コンテナ、Dictionaryキー | [Shared data and dictionary](references/shared-data-and-dictionary.md) |
 | 2つの状態値、参照保持/再取得、引数2個、通知・一括化 | [T174 interdata](references/interdata-t174.md) |

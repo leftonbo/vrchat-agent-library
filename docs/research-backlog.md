@@ -1,6 +1,6 @@
 ---
 created_at: "2026-10-22T01:21:56+09:00"
-updated_at: "2026-10-22T02:16:21+09:00"
+updated_at: "2026-10-25T13:29:57+09:00"
 category: "research"
 status: "review-pending"
 ---
@@ -12,6 +12,7 @@ status: "review-pending"
 | 項目 | 確認層 | 配置 |
 |---|---|---|
 | UI/authoringの初期原本一致と今回の改訂 | 初期hashは固定、意図した改訂は別台帳 | [初期台帳](import-manifest.json)・[改訂台帳](import-revisions.json) |
+| Udonのnullチェック3方式 | SDK 3.10.5の生成コード・過去Editor実測。実client未測定 | [T209](../skills/udon-performance-reference/references/null-checks-t209.md) |
 | 性能3実験とPersistence記録 | 既存ローカル資料・保存済み測定記録 | [performance](../skills/udon-performance-reference/SKILL.md)・[Persistence](../skills/vrchat-world-troubleshooting/references/playerobject-persistence.md) |
 | 過去のStation水平入場手順 | 2019更新メモの記述確認。現在版未追試 | [Station](../skills/vrchat-world-troubleshooting/references/station-rotation.md) |
 | DataListの安全な取得 | 公式APIの型/添字チェック手段。独自runtimeでの停止は未再現 | [Data Lists](https://creators.vrchat.com/worlds/udon/data-containers/data-lists/) |
@@ -24,6 +25,7 @@ status: "review-pending"
 
 | ID | 項目 | 次の確認 |
 |---|---|---|
+| NULL-CLIENT | T209の型・破棄済み入力を実clientへ適用する場合 | 保護ヒープでの結果・例外有無を先に確認し、必要なら同じworkloadで再測定。System.Object / VRCPlayerApi / proxy型へ順位を転用しない |
 | STATION-TILT | X/Z傾斜と水平入場の現在版での効果（過去資料あり） | Station/Enter/親の回転と修正時点を分け、実client/VR/remoteで対照比較 |
 | TIME-WRAP | 現SDK/clientの周回境界と差分API | 正負の境界、起点共有、長時間範囲。外部記事の推定値をcopyしない |
 | NET-EARLY | Start/OnEnable前の同期callback | build1539/1544の報告を現在clientで再現できるか |
