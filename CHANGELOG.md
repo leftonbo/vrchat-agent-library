@@ -1,5 +1,14 @@
 # Changes
 
+## Unreleased — 2026-11-09
+
+- T209 の保存済み生データを再集計し、測定した Unity オブジェクト型で同じ存在判定を行う場合に、暗黙 bool と `Utilities.IsValid` を `!= null` より優先する理由を [null 判定の指針](skills/udon-performance-reference/references/null-checks-t209.md) に戻した。
+
+- 各 Skill を個別に発見・導入できるようにし、使用例と対象外の対照例を追加。固定値の回避策、性能比較、UI 入力の設定を適用条件のある手順へ変更した。
+- UdonSharp の標準追加 API と proxy 編集を通常の入口にした。SDK 3.10.6 の実装と移行資料に基づき、5 つの同期属性と独自 Add/Apply の制約を分けた。新規 RPC 専用には Manual を推奨し、既存 NoVariableSync の扱い、ObjectSync 同居時の判断、Prefab の保存値の確認を明示した。UI は移動時の誤スクロールを避ける感度 0 を基本とし、ホイールが必要な場合の確認条件を追加。Editor ソーススキャンは存在しない入力を失敗として報告する。
+- PowerShell の共通ファイル管理で単体導入・更新・削除、旧 v1 台帳、差分退避を扱う。AGENTS.md の自動追記・置換を廃止し、既存ブロックは手動整理とした。未採用の共通 lock と project guidance ひな形を廃止した。
+- authoring/UI の改訂内容は [import-revisions.json](docs/import-revisions.json) に記録。初期取り込み hash と過去の測定記録を保持。
+
 ## Unreleased
 
 - 承認された17項目を通常・例外・完了条件へ具体化。Stationの復元2frame・失敗復旧1秒等の設計値を明示し、UI監査と修正、SDK版差の確認範囲を整理。

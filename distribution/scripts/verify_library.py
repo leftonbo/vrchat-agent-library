@@ -110,6 +110,17 @@ def check_imports(root, baseline):
     return problems
 
 
+def shared_markdown(root):
+    excluded = {'.git', 'work', 'LocalOnly', '.venv', 'venv', '.vscode', '.idea'}
+    for entry in sorted(root.iterdir()):
+        if entry.name in excluded:
+            continue
+        if entry.is_dir():
+            yield from sorted(entry.rglob('*.md'))
+        elif entry.suffix == '.md':
+            yield entry
+
+
 def validate(root=ROOT):
     root = root.resolve()
     problems = []
@@ -132,10 +143,10 @@ def validate(root=ROOT):
     baseline = json.loads((root / 'docs/import-manifest.json').read_text(encoding='utf-8'))
     problems.extend(check_imports(root, baseline))
     problems.extend(check_reference_evidence(root, registry, ids))
-    for path in sorted(root.rglob('*.md')):
-        if path.relative_to(root).parts[0] in ('.git', 'work', 'LocalOnly', '.venv', 'venv', '.vscode', '.idea'):
-            continue
+    for path in shared_markdown(root):
         text = path.read_text(encoding='utf-8')
+        relative = path.relative_to(root)
+        skill_root = root / 'skills' / relative.parts[1] if relative.parts[0] == 'skills' else None
         # Ignore code fences; examples need not link to files in this checkout.
         prose = re.sub(r'^```.*?^```\s*$', '', text, flags=re.M | re.S)
         for match in re.finditer(r'!?\[[^\]\n]*\]\(([^)\n]+)\)', prose):
@@ -147,11 +158,14 @@ def validate(root=ROOT):
             checked_links += 1
             if not target.is_relative_to(root.resolve()) or not target.exists():
                 problems.append(f'Broken/outside link in {path.relative_to(root)}: {link}')
+            elif skill_root and not target.is_relative_to(skill_root):
+                problems.append(f'Outside skill payload in {path.relative_to(root)}: {link}')
         if path.name == 'SKILL.md':
-            match = re.match(r'^---\n(.*?)\n---', text, re.S)
-            name = re.search(r'^name:\s*(\S+)', match.group(1), re.M) if match else None
-            if not name or name.group(1).strip('"\'') != path.parent.name:
+            front = metadata(text, path, problems) or {}
+            if front.get('name') != path.parent.name:
                 problems.append(f'Skill name/folder mismatch: {path}')
+            if not isinstance(front.get('description'), str) or not front['description'].strip():
+                problems.append(f'Missing skill description: {path}')
             linked = {unquote(m.group(1).split('#')[0]) for m in re.finditer(r'\[[^\]\n]*\]\(([^)\n]+)\)', prose)}
             for reference in (path.parent / 'references').glob('*.md'):
                 if reference.relative_to(path.parent).as_posix() not in linked:

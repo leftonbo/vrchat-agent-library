@@ -19,8 +19,11 @@ $adapter = Join-Path $project 'Assets/TonboWorkshop/Editor/UdonSharpAuthoring/Ud
 if (!(Test-Path -LiteralPath $core) -or (Test-Path -LiteralPath $adapter)) { throw 'Core-only install failed.' }
 $hash = (Get-FileHash -LiteralPath $core).Hash
 & $installer -ProjectPath $project | Out-Null
-$agents = [IO.File]::ReadAllText((Join-Path $project 'AGENTS.md'))
-if (([regex]::Matches($agents, 'udonsharp-authoring:start')).Count -ne 1 -or (Get-FileHash -LiteralPath $core).Hash -ne $hash) { throw 'Idempotence failed.' }
+$agents = Join-Path $project 'AGENTS.md'
+if ((Test-Path -LiteralPath $agents) -or (Get-FileHash -LiteralPath $core).Hash -ne $hash) { throw 'Idempotence failed.' }
+$legacy = "<!-- udonsharp-authoring:start -->`r`nUser-added notes`r`n<!-- udonsharp-authoring:end -->`r`n`r`n"
+[IO.File]::WriteAllText($agents, $legacy, [Text.Encoding]::Unicode)
+$agentsHash = (Get-FileHash -LiteralPath $agents).Hash
 Add-Content -LiteralPath $core -Value '// local edit'
 $rejected = $false
 try { & $installer -ProjectPath $project | Out-Null } catch { $rejected = $_.Exception.Message -like 'Local changes detected:*' }
@@ -38,4 +41,13 @@ try { & $installer -ProjectPath $project | Out-Null } catch { $rejected = $_.Exc
 if (!$rejected) { throw 'Old adapter API dependency was not rejected.' }
 & $installer -ProjectPath $project -SkipUnitySkills | Out-Null
 if (Test-Path -LiteralPath $adapter) { throw 'Optional adapter was not safely disabled.' }
-[pscustomobject]@{ passed = @('whatif_no_writes','core_without_unityskills','idempotence','local_edit_rejected','force_backup','optional_adapter','old_adapter_dependency_rejected','adapter_disable'); project = $project }
+$custom = Join-Path $project '.agents/skills/udonsharp-authoring/user-notes.md'
+Set-Content -LiteralPath $custom -Value 'keep me'
+& $installer -ProjectPath $project -Uninstall -WhatIf | Out-Null
+if (!(Test-Path -LiteralPath $core)) { throw 'Uninstall preview deleted an asset.' }
+& $installer -ProjectPath $project -Uninstall | Out-Null
+& $installer -ProjectPath $project -Uninstall | Out-Null
+if ((Test-Path -LiteralPath $core) -or !(Test-Path -LiteralPath $custom) -or (Get-FileHash -LiteralPath $agents).Hash -ne $agentsHash) {
+    throw 'Uninstall changed unrelated files or left a managed Editor file.'
+}
+[pscustomobject]@{ passed=$true; project=$project }

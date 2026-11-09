@@ -4,7 +4,7 @@
   "candidate_version": "0.1.0",
   "state": "initial-unreleased",
   "distribution_mode": "pinned-copy",
-  "deployment_implemented": false,
+  "deployment_implemented": true,
   "skills": [
     {
       "name": "vrchat-ui-authoring-guidelines",
@@ -64,5 +64,5 @@
     "source": "docs/sources.json",
     "target": ".agents/vrchat-library-sources.json"
   },
-  "lock_target": ".agents/vrchat-library.lock.json"
+  "state_filename": "install-state.json"
 }

@@ -1,6 +1,6 @@
 ---
 created_at: '2026-10-22T01:21:56+09:00'
-updated_at: '2026-10-25T14:27:43+09:00'
+updated_at: '2026-11-09'
 source_ids:
 - WEB-API
 - WEB-TIME-PHI
@@ -14,14 +14,14 @@ source_ids:
 
 **通常の選択**
 
-秒単位のサーバーtimestampは `Networking.GetServerTimeInSeconds()` で取得し、経過時間は `Networking.CalculateServerDeltaTime(now, previous)` で求める。「候補」ではなく標準経路とする。
+秒単位のサーバーtimestampは `Networking.GetServerTimeInSeconds()` で取得し、経過時間は `Networking.CalculateServerDeltaTime(now, previous)` で求める。
 
 期限判定は、開始timestampと継続時間を持ち、経過時間を継続時間と比較する。取得値が負であることを未初期化判定に使わず、初期化状態はbool等で別に持つ。
 
 **例外条件**
 
 - 既存のミリ秒形式・通信形式との互換が必要な箇所は、その境界で既存形式を維持する。秒timestampとミリ秒値を混在させない。
-- 日付や再入室を跨ぐ期限はA07の永続時刻方式にする。
+- 日付や再入室を跨ぐ期限は下表の永続期限の方式を選ぶ。
 - 手元だけの短い表示演出にはサーバー時計を追加しない。
 
 **完了条件**
@@ -36,7 +36,7 @@ source_ids:
 |---|---|
 | ローカルの短い演出・UI待機 | 既存のUnityローカル時計。新規ならrealtimeSinceStartup系 |
 | 同じinstance内で共有する経過時間 | サーバー秒timestamp＋差分API |
-| 日付判定・再入室を跨ぐ期限 | UTCの絶対日時を保存。新規の保存単位はlongのUnix秒 |
+| 日付判定・再入室を跨ぐ期限 | UTCの絶対日時を保存。保存単位は既存のスキーマに合わせる（例：long の Unix 秒） |
 
 永続期限にはserver-time値を保存しない。日時の取得はprojectの既存UTC時計を使う。既存基盤がなければ `DateTime.UtcNow` を使い、参加者共通のゲーム判定はownerの判定結果を同期する。これは不正防止用の信頼時刻とは扱わない。
 

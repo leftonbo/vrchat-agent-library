@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-10-22T01:21:56+09:00",
+  "checked_at": "2026-11-09",
   "sources": [
     {
       "id": "LOCAL-AUTHORING",
@@ -463,6 +463,81 @@
       "checked_at": "2026-10-25",
       "title": "PlayerObject",
       "scope": "Read during the approved proposal: use OnPlayerRestored before accessing persistent PlayerObject values."
+    },
+    {
+      "id": "WEB-USHARP-EDITOR",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/udon/udonsharp/editorscripting/",
+      "title": "Editor Scripting (0.x proxy description)",
+      "checked_at": "2026-11-09"
+    },
+    {
+      "id": "WEB-USHARP-MIGRATION",
+      "kind": "official-documentation",
+      "url": "https://udonsharp.docs.vrchat.com/migration/",
+      "title": "Migration (1.0 data ownership)",
+      "checked_at": "2026-11-09"
+    },
+    {
+      "id": "WEB-USHARP-MODES",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/udon/udonsharp/attributes/#udonbehavioursyncmode",
+      "title": "BehaviourSyncMode",
+      "checked_at": "2026-11-09"
+    },
+    {
+      "id": "WEB-UNITY-PREFAB",
+      "kind": "official-documentation",
+      "url": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/PrefabUtility.RecordPrefabInstancePropertyModifications.html",
+      "title": "Prefab instance property modifications (2022.3)",
+      "checked_at": "2026-11-09"
+    },
+    {
+      "id": "WEB-UISHAPE",
+      "kind": "official-documentation",
+      "url": "https://creators.vrchat.com/worlds/components/vrc_uishape/",
+      "title": "VRC Ui Shape setup and input troubleshooting",
+      "checked_at": "2026-11-09"
+    },
+    {
+      "id": "SDK-WORLDS-3106",
+      "kind": "installed-package-source",
+      "package": "com.vrchat.worlds",
+      "version": "3.10.6",
+      "unity": "2022.3.22f1",
+      "checked_at": "2026-11-09",
+      "files": [
+        {
+          "path": "package.json",
+          "sha256": "b656f538a054eea71ad200ffe467d7a129cb3005e353b1db316f36821ad9cac1"
+        },
+        {
+          "path": "Integrations/UdonSharp/Editor/Editors/UdonSharpComponentExtensions.cs",
+          "sha256": "037343ef83c0ae38f59247e67a2e8c8e5084117a4e8c49233c238848d5a32678"
+        },
+        {
+          "path": "Integrations/UdonSharp/Editor/Editors/UdonSharpUndo.cs",
+          "sha256": "cbfab981b51c16222b67e2209584095c5cb927544b7bdb8fdb2115673e3f5214"
+        },
+        {
+          "path": "Integrations/UdonSharp/Editor/UdonSharpEditorUtility.cs",
+          "sha256": "59a0b2064c1d4705e0c7acae9972af2270dc96dd1271a74132e86ce32fe5f9c1"
+        },
+        {
+          "path": "Integrations/UdonSharp/Editor/UdonSharpEditorManager.cs",
+          "sha256": "84e68c1beb0ce698c1a4758f546d5c9197f653176a31b4af82c2e658a30c270e"
+        },
+        {
+          "path": "Runtime/Udon/UdonBehaviour.cs",
+          "sha256": "f81a2ecf0153918d2220ab73b1540d0813be9932bc1bdb26af81845b2d3d1039"
+        }
+      ]
+    },
+    {
+      "id": "USER-SYNC-UI-20261109",
+      "kind": "user-report",
+      "checked_at": "2026-11-09",
+      "note": "制作レビュー。RPC 専用では Manual、ObjectSync 同居等を除き Continuous を避ける運用、属性を省略する運用、移動入力とスクロールの競合。通信量・入力機器別の新規実測を含まない。"
     }
   ],
   "reference_evidence": [

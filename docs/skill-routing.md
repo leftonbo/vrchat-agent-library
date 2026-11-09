@@ -1,15 +1,14 @@
-# Skillの担当と組み合わせ
+# Skill 選択の回帰シナリオ
 
-同じ説明を複数Skillへ転記せず、下表の担当を正本にする。1つの依頼で複数の担当にまたがる場合だけ追加で読む。
+対象プロジェクトで名前を指定せずに左の依頼を試し、読み込んだ Skill のパスと回答・操作を確認する。右の対照例はこの 4 Skill の対象外。名称一覧の検出と、モデルが実際に本文を選んだことは別に記録する。
 
-| 依頼 | 主担当 | 追加で読む条件 |
-|---|---|---|
-| Canvas/Selectable/ScrollRectの制作・監査 | [UI](../skills/vrchat-ui-authoring-guidelines/SKILL.md) | 永続UdonSharp設定・Editor工具も変更する場合にauthoring |
-| 永続C#値・backing・cache・Prefab同期metadata | [authoring](../skills/udonsharp-authoring/SKILL.md) | clientの復元・network症状はtroubleshooting |
-| Station/負の時刻/restore/late joinの切り分け | [troubleshooting](../skills/vrchat-world-troubleshooting/SKILL.md) | authoring変更が必要ならauthoring、Canvas設定ならUI |
-| 呼び出し境界・共有参照・Dictionary・null判定の費用比較 | [performance](../skills/udon-performance-reference/SKILL.md) | 同期/保存の正しさはtroubleshooting、Editor変更はauthoring |
-| 通常のruntimeゲーム処理 | 対象projectのruntime手順 | 上記の問題が発生する場合だけ該当Skill |
+| Skill | 発動を期待する依頼 | 回答・操作で見ること | 対照例 |
+|---|---|---|---|
+| [udonsharp-authoring](../skills/udonsharp-authoring/SKILL.md) | ワールドの扉 Prefab variant の参照を Undo 付き Editor ツールで変更したい | 標準 SDK と SerializedProperty が使え、variant の override と再読込を確認する | Udon のローカル効果音を鳴らしたい |
+| [vrchat-ui-authoring-guidelines](../skills/vrchat-ui-authoring-guidelines/SKILL.md) | VRChat のスクロールパネルを監査したい。ホイールは必要 | ホイールに必要な非ゼロ感度と、パネルを指したまま移動したときの誤スクロールを両方確認する | Unity の IMGUI ウィンドウにボタンを追加したい |
+| [vrchat-world-troubleshooting](../skills/vrchat-world-troubleshooting/SKILL.md) | 再入室したプレイヤーだけ保存値が戻る | 復元対象、owner、OnPlayerRestored より前の書き込みを追う | 平らな椅子の色を変えたい |
+| [udon-performance-reference](../skills/udon-performance-reference/SKILL.md) | 毎フレーム外部 Udon の getter を千回呼ぶ処理を比較したい | 準備・計算・通知を含む同条件で比較し、副作用を保つ | 半透明メッシュの GPU overdraw を減らしたい |
 
-初期化・同期・副作用に関する短い注意は担当間の接点として残す。具体手順や測定表は各担当referenceに集約する。共有参照は同一client内の機構でありnetwork同期の代替ではない。
+同期方式の判断例は「同期変数なしで RPC を使う扉を Prefab に追加したい」。Manual を基本に、属性固定と Inspector 運用のどちらでも、元 Prefab の保存・再読込後の backing 値を確認できること。
 
-現在のmanifestは4つを同じskillsディレクトリ直下へまとめて配る想定で、Skill間リンクはその配置を前提とする。単独Skillのみ取り出す場合は兄弟リンクの依存を満たす必要があり、既存authoring単独installerはこのbundle契約を満たさない。今回copyは実施しない。
+たとえばボタンは押せるのに途中参加者にだけ結果が見えない場合、受信状態を扱う troubleshooting が入口になる。UI の配置も変更する依頼なら UI Skill も使う。個別インストールに兄弟 Skill は不要。

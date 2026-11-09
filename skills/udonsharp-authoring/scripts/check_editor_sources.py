@@ -6,6 +6,8 @@ import re
 
 
 def scan(root: Path):
+    if not root.is_dir():
+        raise NotADirectoryError(f"Expected an existing source directory: {root}")
     findings = []
     for path in sorted(root.rglob("*.cs")):
         if "Editor" not in path.parts or "LocalOnly" in path.parts:
@@ -14,10 +16,10 @@ def scan(root: Path):
             code = line.split("//", 1)[0]
             if re.search(r"\b(CopyProxyToUdon|CopyUdonToProxy|ApplyProxyModifications|UpdateProxy)\s*\(", code):
                 findings.append({"path": str(path), "line": number, "kind": "review_copy",
-                                 "message": "Review execution context. Edit-mode authoring must edit the C# proxy directly; runtime/build/official migration calls can be valid."})
+                                 "message": "Review execution context. In integrated UdonSharp 1.x, edit serialized fields on the C# component. Check Play, build or migration context before changing copy calls."})
             if re.search(r"\.SyncMethod\s*(?:[=;,)])", code):
                 findings.append({"path": str(path), "line": number, "kind": "review_sync",
-                                 "message": "SyncMethod getter writes Unknown; setter changes siblings. Audit via SerializedObject raw _syncMethod."})
+                                 "message": "SDK 3.10.6 can resolve Unknown on read or change siblings on write. Check the installed implementation for a read-only audit."})
     return findings
 
 

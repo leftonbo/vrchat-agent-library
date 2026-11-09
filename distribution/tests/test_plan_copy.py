@@ -24,7 +24,8 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(len(core['files']) - len(base['files']), 2)
         self.assertEqual(len(full['files']) - len(base['files']), 3)
         self.assertFalse(base['releasable'])
-        self.assertFalse(base['deployment_implemented'])
+        self.assertTrue(base['deployment_implemented'])
+        self.assertEqual(len(base['state_targets']), 4)
 
     def test_duplicate_targets_fail_before_plan_is_returned(self):
         with tempfile.TemporaryDirectory() as tmp:

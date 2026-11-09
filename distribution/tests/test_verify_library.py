@@ -37,7 +37,10 @@ class VerificationTests(unittest.TestCase):
         self.assertTrue(verifier.validate(self.root)['passed'])
 
     def test_undeclared_import_change_is_rejected(self):
-        path = self.root / 'skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoring.cs'
+        baseline = json.loads((self.root / 'docs/import-manifest.json').read_text(encoding='utf-8'))
+        ledger = json.loads((self.root / 'docs/import-revisions.json').read_text(encoding='utf-8'))
+        revised = {entry['path'] for entry in ledger['revisions']}
+        path = self.root / next(entry['path'] for entry in baseline['files'] if entry['path'] not in revised)
         path.write_bytes(path.read_bytes() + b'\n// unexpected change\n')
         self.assertTrue(any('Undeclared imported' in p for p in verifier.validate(self.root)['problems']))
 
@@ -58,9 +61,14 @@ class VerificationTests(unittest.TestCase):
         path.write_text('# Orphan\n', encoding='utf-8')
         self.assertTrue(any('Reference not routed' in p for p in verifier.validate(self.root)['problems']))
 
-    def test_missing_sibling_skill_is_rejected(self):
+    def test_missing_listed_skill_is_rejected(self):
         (self.root / 'skills/udon-performance-reference/SKILL.md').unlink()
         self.assertTrue(any('Broken/outside link' in p for p in verifier.validate(self.root)['problems']))
+
+    def test_single_skill_has_no_undistributed_link(self):
+        entry = self.root / 'skills/udon-performance-reference/SKILL.md'
+        entry.write_text(entry.read_text(encoding='utf-8') + '\n[Other](../udonsharp-authoring/SKILL.md)\n', encoding='utf-8')
+        self.assertTrue(any('Outside skill payload' in p for p in verifier.validate(self.root)['problems']))
 
     def test_lightweight_reference_does_not_require_runtime_metadata(self):
         skill = self.root / 'skills/udon-performance-reference'

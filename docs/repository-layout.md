@@ -1,13 +1,13 @@
 # 共有対象とローカル資料
 
-0.1.0は内容レビュー済みのローカル初期版。Gitに保存するのは再利用・保守・検証に必要な内容とする。既存worldへの配布は別作業で、現在は読み取り専用planのみ。
+0.1.0は内容レビュー済みのローカル初期版。Gitに保存するのは再利用・保守・検証に必要な内容とする。導入・更新・削除は Skill ごとに実行する。[配布手順](distribution.md)を参照。
 
 | 配置 | 扱い | 内容 |
 |---|---|---|
 | `skills/` | 共有 | 4 Skillの正本、references、Editorコードひな形、単独installer、再利用するテスト |
 | `docs/` | 共有 | 採用方針・調査条件・担当表、出典、初期取り込みhashと改訂台帳 |
 | `docs/evidence/` | 共有・保守用 | Skill利用側から集約した測定・調査の履歴と根拠metadata |
-| `distribution/` | 共有 | 配置契約・台帳ひな形、読み取り専用plan、静的検査と回帰テスト |
+| `distribution/` | 共有 | 単体導入の入口、配置 manifest、読み取り専用 plan、静的検査と回帰テスト |
 | `LocalOnly/reviews/` | Git対象外 | 初期取り込み・内容レビューの作業報告。2026-10-22の旧報告を保持 |
 | `LocalOnly/validation/` | Git対象外 | 日時・実行環境に依存する検証出力 |
 | `LocalOnly/import-audits/` | Git対象外 | 他worldやテンプレートのcopy間比較記録 |
@@ -26,6 +26,8 @@ python -X utf8 -B distribution/scripts/verify_library.py
 python -X utf8 -B -m unittest discover -s distribution/tests -v
 python -X utf8 -B skills/udonsharp-authoring/tests/test_source_scan.py
 python -X utf8 -B distribution/scripts/plan_copy.py --profile core
+./skills/udonsharp-authoring/tests/Test-Installer.ps1 -TestProjectPath (Join-Path $env:TEMP ([guid]::NewGuid()))
+./distribution/tests/Test-SkillLifecycle.ps1
 ```
 
 検査結果を保存する場合は `LocalOnly/validation/` に置く。validatorとそのテストfixtureのコピーはローカル資料・作業フォルダを対象外にする。共有対象だけをcloneした状態でも検査できるように保つ。

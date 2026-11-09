@@ -9,6 +9,10 @@ spec.loader.exec_module(scan)
 
 
 class SourceScanTests(unittest.TestCase):
+    def test_missing_source_is_not_a_clean_audit(self):
+        with tempfile.TemporaryDirectory() as folder, self.assertRaises(NotADirectoryError):
+            scan.scan(Path(folder) / "missing")
+
     def test_context_is_reviewed_not_assumed(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

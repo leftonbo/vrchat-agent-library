@@ -1,6 +1,6 @@
 ---
 created_at: '2026-10-22T01:21:56+09:00'
-updated_at: '2026-10-25T14:27:43+09:00'
+updated_at: '2026-11-09'
 source_ids:
 - LAB-SHARED
 - LIBRARY-POLICY-20261025
@@ -10,7 +10,7 @@ source_ids:
 
 ## 通常の選択
 
-一般のAPIは型付き引数・戻り値を使う。高頻度の同一client内データ搬送では、事前確保して参照を保持した型付き配列を使う。DataListは異種値や動的構造が必要な場合に選ぶ。
+一般のAPIは型付き引数・戻り値を使う。高頻度の同一client内データ搬送では、事前確保して参照を保持した型付き配列と比較する。DataListは異種値や動的構造が必要な場合に選ぶ。
 
 Dictionaryはprojectに安定IDがあればintキーを使い、既存string検索のためだけに毎回string→ID変換を追加しない。まず既存tableや計算結果の再利用を優先する。
 

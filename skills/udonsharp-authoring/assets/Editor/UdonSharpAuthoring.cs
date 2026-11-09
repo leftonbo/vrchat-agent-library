@@ -112,13 +112,11 @@ namespace TonboWorkshop.UdonAuthoring
             var program = backing.programSource as UdonSharpProgramAsset;
             entry.declaredSyncMode = program ? program.behaviourSyncMode.ToString() : "not UdonSharp";
             var warnings = new List<string>();
-            if (program && program.behaviourSyncMode == BehaviourSyncMode.NoVariableSync)
-                warnings.Add("NoVariableSync is a UdonSharp abstraction, not a native Udon sync mode. Avoid it for new authoring; choose None/Manual/Continuous explicitly after checking network-event requirements. Existing data is retained.");
             if (program && TryFixedSyncMode(program.behaviourSyncMode, out var expectedMode))
             {
                 entry.expectedSyncMode = expectedMode.ToString();
                 entry.syncNeedsApply = entry.rawSyncMode != ((int)expectedMode).ToString(CultureInfo.InvariantCulture);
-                if (entry.syncNeedsApply) warnings.Add("Declared sync mode is not applied to the stored backing. Prefab Mode cannot rely on UpdateSyncModes auto-running. Apply the declared mode in the source Prefab before placing instances.");
+                if (entry.syncNeedsApply) warnings.Add("Declared sync mode is not applied to the stored backing. Inspect the intended asset or instance before applying a correction.");
             }
             var siblings = backing.GetComponents<UdonBehaviour>().Select(b => b.programSource)
                 .OfType<UdonSharpProgramAsset>().Select(p => p.behaviourSyncMode).ToArray();
@@ -126,7 +124,7 @@ namespace TonboWorkshop.UdonAuthoring
                 (!(b.programSource is UdonSharpProgramAsset p) || p.behaviourSyncMode != BehaviourSyncMode.NoVariableSync) &&
                 RawSync(b) == ((int)VRC.SDKBase.Networking.SyncType.Manual).ToString());
             if ((siblings.Contains(BehaviourSyncMode.Manual) || effectiveManual) && siblings.Contains(BehaviourSyncMode.NoVariableSync))
-                warnings.Add("Manual + NoVariableSync on one GameObject: SDK 3.10.5 UpdateSyncModes can repeatedly rewrite modes/dirty scenes. Verify the installed SDK; do not change attributes automatically.");
+                warnings.Add("Manual + NoVariableSync on one GameObject: SDK 3.10.5/3.10.6 UpdateSyncModes can repeatedly rewrite modes/dirty scenes. Verify the installed SDK; do not change attributes automatically.");
             var fixedModes = siblings.Where(m => m == BehaviourSyncMode.Manual || m == BehaviourSyncMode.Continuous).Distinct().ToArray();
             if (fixedModes.Length > 1) warnings.Add("Manual and Continuous conflict on one GameObject.");
             entry.warnings = warnings.ToArray();
@@ -288,7 +286,7 @@ namespace TonboWorkshop.UdonAuthoring
         public static VRC.SDKBase.Networking.SyncType ResolveSyncMode(BehaviourSyncMode declared, VRC.SDKBase.Networking.SyncType? explicitMode = null)
         {
             if (declared == BehaviourSyncMode.NoVariableSync)
-                throw new InvalidOperationException("NoVariableSync is avoided by the authoring policy. Declare None/Manual/Continuous according to intended network behavior before adding this class.");
+                throw new InvalidOperationException("NoVariableSync does not specify a concrete backing mode. For a new RPC-only behaviour, choose Manual. For an existing class, inspect its RPC usage and sibling modes before changing it.");
             if (explicitMode.HasValue && explicitMode != VRC.SDKBase.Networking.SyncType.None && explicitMode != VRC.SDKBase.Networking.SyncType.Manual && explicitMode != VRC.SDKBase.Networking.SyncType.Continuous)
                 throw new ArgumentException("Choose None, Manual or Continuous explicitly.");
             if (TryFixedSyncMode(declared, out var fixedMode))
@@ -406,7 +404,7 @@ namespace TonboWorkshop.UdonAuthoring
             var modes = target.GetComponents<UdonBehaviour>().Select(b => b.programSource).OfType<UdonSharpProgramAsset>()
                 .Select(p => p.behaviourSyncMode).Concat(new[] { added }).ToArray();
             if (modes.Contains(BehaviourSyncMode.Manual) && (modes.Contains(BehaviourSyncMode.Continuous) || modes.Contains(BehaviourSyncMode.NoVariableSync)))
-                throw new InvalidOperationException("Manual with Continuous conflicts; Manual with NoVariableSync needs SDK-specific review (3.10.5 has a rewrite bug). Use a separate GameObject or verify the SDK fix.");
+                throw new InvalidOperationException("Manual with Continuous conflicts; Manual with NoVariableSync needs SDK-specific review (3.10.5/3.10.6 can rewrite sibling modes). Use a separate GameObject or verify the SDK fix.");
             if (modes.Contains(BehaviourSyncMode.NoVariableSync) && target.GetComponents<UdonBehaviour>().Any(b =>
                 (!(b.programSource is UdonSharpProgramAsset p) || p.behaviourSyncMode != BehaviourSyncMode.NoVariableSync) && RawSync(b) == ((int)VRC.SDKBase.Networking.SyncType.Manual).ToString()))
                 throw new InvalidOperationException("An effective Manual sibling (including Any/Udon Graph) with NoVariableSync needs SDK-specific review before adding a behaviour.");

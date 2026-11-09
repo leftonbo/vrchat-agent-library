@@ -22,7 +22,7 @@ namespace TonboWorkshop.UdonAuthoring
         public static object Clean([SkillParam("Exact token returned by tonbo_udon_audit for the unchanged scope.")] string token) =>
             Handle("tonbo_udon_cleanup", () => new { report = UdonSharpAuthoring.Clean(UdonSharpAuthoring.CurrentRoots(), UdonSharpAuthoring.CurrentScope(), token) });
 
-        [UnitySkill("tonbo_udon_add", "Add a compiled UdonSharpBehaviour with Undo and no duplicate backing variables. Honors explicit None/Manual/Continuous attributes; Any requires syncMode, and NoVariableSync is rejected by policy. Never falls back to Continuous or saves.",
+        [UnitySkill("tonbo_udon_add", "Add a compiled UdonSharpBehaviour with Undo and no duplicate backing variables. Honors explicit None/Manual/Continuous attributes; Any requires syncMode. NoVariableSync has no fixed backing mode. Prefer Manual for new RPC-only behaviours. Never falls back to Continuous or saves.",
             Operation = SkillOperation.Create, MutatesScene = true, RiskLevel = "medium", RequiredParams = new[] { "gameObjectInstanceId", "typeName" },
             Tags = new[] { "udonsharp", "add", "component", "authoring" }, Outputs = new[] { "componentInstanceId", "backingInstanceId" })]
         public static object Add([SkillParam("Exact GameObject instance ID in the active scene / Prefab Mode.")] int gameObjectInstanceId,
@@ -45,7 +45,7 @@ namespace TonboWorkshop.UdonAuthoring
             return new { componentInstanceId = proxy.GetInstanceID(), backingInstanceId = UdonSharpEditor.UdonSharpEditorUtility.GetBackingUdonBehaviour(proxy).GetInstanceID() };
         });
 
-        [UnitySkill("tonbo_udon_apply_declared_sync", "Explicitly apply a concrete None/Manual/Continuous class mode to a modern backing in the active scope, including a source Prefab in Prefab Mode. Does not call the global SDK manager, copy variables, save, modify siblings or create a new instance override. Any/NoVariableSync require choosing a concrete class attribute first.",
+        [UnitySkill("tonbo_udon_apply_declared_sync", "Explicitly apply a concrete None/Manual/Continuous class mode to a modern backing in the active scope, including a source Prefab in Prefab Mode. Does not call the global SDK manager, copy variables, save, modify siblings or create a new instance override. Any/NoVariableSync have no fixed mode to apply.",
             Operation = SkillOperation.Modify, MutatesScene = true, RiskLevel = "medium", RequiredParams = new[] { "componentInstanceId" },
             Tags = new[] { "udonsharp", "prefab", "sync", "none", "authoring" }, Outputs = new[] { "componentInstanceId", "changed", "rawSyncMode" })]
         public static object ApplyDeclaredSync([SkillParam("Exact C# UdonSharpBehaviour component ID in the active scope; open the source Prefab rather than an instance.")] int componentInstanceId)

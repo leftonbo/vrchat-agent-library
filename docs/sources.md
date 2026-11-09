@@ -66,3 +66,9 @@ LAB-NULL-T209: VRCWorld-TonboUdonLabs `626f732055ad53ae8eb2dbf33cbf61af46030d95`
 ## 採用手順と根拠の配置
 
 [17項目の採用](guidance-decisions.md)により、利用側は通常・例外・完了条件を正本とする。測定値・実機未検証の注記・根拠metadataは[根拠資料](evidence/index.md)へ移し、sources.jsonのreference_evidenceで元commit・hash・metadataを保持する。WEB-PLAYEROBJECTは復元完了のAPI契約、LIBRARY-POLICY-20261025は承認されたlibrary方針を表し、両者を測定結果として扱わない。
+
+## 2026-11-09 の再確認
+
+SDK-WORLDS-3106 は解決済み com.vrchat.worlds 3.10.6 の静的確認。追加 API、同期方式の補正と兄弟への書き込み、通常 scene の列挙、旧 Prefab/scene の移行処理のファイル hash を sources.json に記録した。公開文書 WEB-USHARP-EDITOR の 0.x モデルと WEB-USHARP-MIGRATION の 1.0 以降の差、および WEB-USHARP-MODES、WEB-UNITY-PREFAB は [SDK reference](../skills/udonsharp-authoring/references/current-sdk.md) に対応する。WEB-UISHAPE は UI の入力設定と症状別の対処を区別するために参照した。
+
+USER-SYNC-UI-20261109 は制作経験に基づくレビュー。新規 RPC 専用の Manual、Continuous の通信負荷を考慮した選択、ScrollRect の感度と移動入力の競合を利用手順に反映した。3.10.6 の同期モード補正と ObjectSync 同居時の警告は SDK ソースで確認できる。通信量や実機入力の観測とは区別する。

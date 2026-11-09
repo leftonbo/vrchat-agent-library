@@ -1,17 +1,17 @@
 ---
 created_at: '2026-10-22T01:21:56+09:00'
-updated_at: '2026-10-25T14:27:43+09:00'
+updated_at: '2026-11-09'
 source_ids:
 - LOCAL-AUTHORING
 ---
 
-# 操作例
+# 同梱 Editor ツールを使う場合
 
 ## Unity Editor
 
 `Tools > TonboWorkshop > UdonSharp Authoring` を開く。対象シーンまたは対象 Prefab Mode で **Audit current scope** を実行する。結果を確認し、候補だけを **Clean previewed redundant data** で整理する。候補は C# と backing が一対一で、型が一致し、移行済みデータ版2で、移行元として旧データを保持する指定がないもの。Udon Graph や未移行データは対象外になる。
 
-処理は Undo に対応し、保存しない。Prefab Mode は Auto Save を切ってから操作する。整理後のプレビューで候補0と marker-only を確認し、通常の Editor 操作で保存・再読込して再監査する。対象だけの差分であることも Git で確認する。SDK がレイアウトなどを正規化する場合は別の差分として扱う。
+処理は Undo に対応し、保存しない。Prefab Mode は Auto Save を切ってから操作する。整理後のプレビューで対象の候補数と metadata-only の分類を確認し、通常の Editor 操作で保存・再読込して再監査する。対象だけの差分であることも Git で確認する。SDK がレイアウトなどを正規化する場合は別の差分として扱う。
 
 ## エージェントの REST 操作
 
@@ -29,7 +29,7 @@ source_ids:
 
 対象が変わった場合は再監査が必要。cleanup が返す `report.changed` は整理した数、`report.saved` は false。`report.entries` にブロック理由や対象外も残るので、changed の数だけで全件整理済みとしない。
 
-追加は `tonbo_udon_add`。既存コンパイル済みクラスの完全修飾名と、対象 GameObject の instance ID を指定する。None / Manual / Continuous の属性があればその指定を使う。Any の場合は syncMode を明示し、暗黙の Continuous は割り当てない。新規の NoVariableSync は受け付けない。
+追加は `tonbo_udon_add`。既存コンパイル済みクラスの完全修飾名と、対象 GameObject の instance ID を指定する。None / Manual / Continuous の属性があればその指定を使う。Any の場合は syncMode を明示し、暗黙の Continuous は割り当てない。新規の RPC 専用 Behaviour は Manual を選ぶ。この Add ラッパーは実効モードが一意に決まらない NoVariableSync の追加を扱わない。
 
 ```json
 {"gameObjectInstanceId":123,"typeName":"Example.DoorController","syncMode":"Manual"}
@@ -73,13 +73,21 @@ Prefab Mode では SDK の UpdateSyncModes が自動で呼ばれると仮定し�
 
 自作 Editor ツールでは `UdonSharpAuthoring.ApplyDeclaredSyncMode(proxy)` を呼ぶ。C# の値や参照、変数表、同じ GameObject の別 Behaviour を変えようとした場合は戻す。シーン上の Prefab インスタンスに新しい補正 override を作る処理は拒否する。元 Prefab で実行して保存・再読込し、None がそのまま継承されることを確認する。既にある instance override の整理は別に比較・確認する。
 
-Any / NoVariableSync のままではこの反映操作を実行できない。用途を確認して具体的なクラス属性を選び、UdonSharp のコンパイル後に実行する。Continuous は意図して宣言・選択した場合だけ用いる。
+Apply は保存値が一意に決まる属性用。属性省略（Any）では Inspector で保存値を設定する。既存の NoVariableSync では同じ GameObject の同期構成と実際の backing 値を確認する。このボタンのためにクラスの同期契約を変更しない。
 
-## 導入更新と配布
+## 導入・更新・削除
 
-スキル一式を保持すれば任意の対象プロジェクトに Install-UdonSharpAuthoring.ps1 で導入できる。`assets/Editor` が core/window、`assets/UnitySkills` が任意 adapter の原本。修正は原本へ行い、インストーラーで反映する。インストール先だけを手編集した場合は更新時に競合として止まる。`.meta` は導入先 Unity が生成し、各プロジェクトで Git に含める。
+PowerShell 7 で次を実行する。これは Skill と Editor コードを併せて導入する入口。通常の Inspector 編集には不要。
 
-ランタイムコードや SDK package の変更は不要。UnitySkills を後から追加した場合は同じインストーラーを再実行して adapter を追加する。削除時は導入済み3つの Editor スクリプトと対応 .meta、および独立スキルと AGENTS の専用ブロックを対象にし、他の Editor ツールや SDK を削除しない。
+```powershell
+./scripts/Install-UdonSharpAuthoring.ps1 -ProjectPath $project -WhatIf
+./scripts/Install-UdonSharpAuthoring.ps1 -ProjectPath $project -SkipUnitySkills
+./scripts/Install-UdonSharpAuthoring.ps1 -ProjectPath $project -Uninstall
+```
+
+配布元の Skill ディレクトリから実行する。対象は Unity 2022.3 以降、統合版の Worlds SDK。core/window は Assets/TonboWorkshop/Editor/UdonSharpAuthoring に入る。UnitySkills が manifest にあり、解決済み 2.9.1 以降なら adapter も導入する。core だけでよい場合は -SkipUnitySkills を指定する。導入後は対象 Editor で compile を確認する。
+
+更新は配布元から同じコマンドを再実行する。台帳と異なる編集は競合として報告され、明示した -Force は退避して置換する。削除は台帳の管理ファイルが対象。AGENTS.md は導入・更新・削除の全てで保持する。旧版の専用ブロックを廃止したい場合はプロジェクト側で内容を確認して手動で整理する。
 
 ## 任意の隔離テスト
 

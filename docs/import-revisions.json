@@ -5,9 +5,9 @@
     {
       "path": "skills/udonsharp-authoring/references/current-sdk.md",
       "baseline_normalized_sha256": "d2a0d91c5172396be0b084371ac697a915307d0e96da9c479101eed33887428e",
-      "current_normalized_sha256": "9d39e2e12cf8ef1fc077939b70c98d9b407cec8ee7e5cdf6e8124c0c79844fe6",
-      "changed_at": "2026-10-25T14:27:43+09:00",
-      "reason": "Adopt user-approved guidance; separate operational instructions from maintained evidence and device-test notices",
+      "current_normalized_sha256": "c2341f67d2888f670911c4b6e0373bfa422c6fef2a935e227baf0a0381a92087",
+      "changed_at": "2026-11-09",
+      "reason": "Distinguish UdonSharp declarations from backing modes; document RPC-only, ObjectSync and prefab authoring choices.",
       "history": [
         {
           "path": "skills/udonsharp-authoring/references/current-sdk.md",
@@ -15,15 +15,29 @@
           "current_normalized_sha256": "ad2aca8ed3cd4d4e7aaf6c4ea6ea1f5e88193d217a1a5401f0326e913c971f39",
           "changed_at": "2026-10-22T02:15:04+09:00",
           "reason": "Identify imported historical source and Editor evidence; no current runtime revalidation"
+        },
+        {
+          "path": "skills/udonsharp-authoring/references/current-sdk.md",
+          "baseline_normalized_sha256": "d2a0d91c5172396be0b084371ac697a915307d0e96da9c479101eed33887428e",
+          "current_normalized_sha256": "9d39e2e12cf8ef1fc077939b70c98d9b407cec8ee7e5cdf6e8124c0c79844fe6",
+          "changed_at": "2026-10-25T14:27:43+09:00",
+          "reason": "Adopt user-approved guidance; separate operational instructions from maintained evidence and device-test notices"
+        },
+        {
+          "path": "skills/udonsharp-authoring/references/current-sdk.md",
+          "baseline_normalized_sha256": "d2a0d91c5172396be0b084371ac697a915307d0e96da9c479101eed33887428e",
+          "current_normalized_sha256": "cd6565fef11454f634f02a4392289c09d7125116ae810a26c620a050960e24e6",
+          "changed_at": "2026-11-09",
+          "reason": "Separate official mode semantics, verified 3.10.6 internals and migration constraints."
         }
       ]
     },
     {
       "path": "skills/udonsharp-authoring/SKILL.md",
       "baseline_normalized_sha256": "f4b99a2c13d0967b244fe576d6710e9bc42ff3300259627afeddec6dd71d834c",
-      "current_normalized_sha256": "47fde27333469b479d4066fb05556999a99512dd3d941f750649ea72fc116be5",
-      "changed_at": "2026-10-25T14:27:43+09:00",
-      "reason": "Adopt user-approved guidance; separate operational instructions from maintained evidence and device-test notices",
+      "current_normalized_sha256": "b139c6a81d3075ce898814b13bcb2500507e69114bdfae15c59dc411eb358c16",
+      "changed_at": "2026-11-09",
+      "reason": "Specify the practical RPC-only sync choice and movement/scroll interaction where applicable.",
       "history": [
         {
           "path": "skills/udonsharp-authoring/SKILL.md",
@@ -31,15 +45,29 @@
           "current_normalized_sha256": "336f89824a07b6cc49abc9b4e2e94f13746c8f9397ae36bfd6d7016e8bdf0dc7",
           "changed_at": "2026-10-22T02:15:04+09:00",
           "reason": "Clarify historical SDK scope, core-only path, installer boundary and sibling routing"
+        },
+        {
+          "path": "skills/udonsharp-authoring/SKILL.md",
+          "baseline_normalized_sha256": "f4b99a2c13d0967b244fe576d6710e9bc42ff3300259627afeddec6dd71d834c",
+          "current_normalized_sha256": "47fde27333469b479d4066fb05556999a99512dd3d941f750649ea72fc116be5",
+          "changed_at": "2026-10-25T14:27:43+09:00",
+          "reason": "Adopt user-approved guidance; separate operational instructions from maintained evidence and device-test notices"
+        },
+        {
+          "path": "skills/udonsharp-authoring/SKILL.md",
+          "baseline_normalized_sha256": "f4b99a2c13d0967b244fe576d6710e9bc42ff3300259627afeddec6dd71d834c",
+          "current_normalized_sha256": "06127931cacd62f53f3ad7f61763151563e5172c2aec5eba7644f1b0709119a1",
+          "changed_at": "2026-11-09",
+          "reason": "Make standard SDK authoring and scoped VRChat Canvas input independent of optional tools and project policy."
         }
       ]
     },
     {
       "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
       "baseline_normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",
-      "current_normalized_sha256": "b1228d63b89d2ae2e441e6b9284c66aa6ca5fad694bc20296b86034a93034fce",
-      "changed_at": "2026-10-25T14:27:43+09:00",
-      "reason": "Adopt user-approved guidance; separate operational instructions from maintained evidence and device-test notices",
+      "current_normalized_sha256": "dc4feca238ad8a3b848d962dc63985d26f585aef93241ef1e33b49e25603b2f6",
+      "changed_at": "2026-11-09",
+      "reason": "Specify the practical RPC-only sync choice and movement/scroll interaction where applicable.",
       "history": [
         {
           "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
@@ -47,15 +75,108 @@
           "current_normalized_sha256": "e1f13f86e736a5a581dff65851339e56db2381aae7abe4c9243643fcdffe58cf",
           "changed_at": "2026-10-22T02:15:04+09:00",
           "reason": "Clarify UI policy, preserve authored custom materials, separate evidence layers, add conditional sibling routing"
+        },
+        {
+          "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
+          "baseline_normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",
+          "current_normalized_sha256": "b1228d63b89d2ae2e441e6b9284c66aa6ca5fad694bc20296b86034a93034fce",
+          "changed_at": "2026-10-25T14:27:43+09:00",
+          "reason": "Adopt user-approved guidance; separate operational instructions from maintained evidence and device-test notices"
+        },
+        {
+          "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
+          "baseline_normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",
+          "current_normalized_sha256": "0bb450190849093768b45cfdbd3af15779e35e5de75f0275ca83255622a6e185",
+          "changed_at": "2026-11-09",
+          "reason": "Make standard SDK authoring and scoped VRChat Canvas input independent of optional tools and project policy."
         }
       ]
     },
     {
       "path": "skills/udonsharp-authoring/references/usage.md",
       "baseline_normalized_sha256": "e2bb1230669e9740edcbd435110be5cde44418d10c223857e851d46924813264",
-      "current_normalized_sha256": "1727b5947748de7ecfae77d8cc83b9fc74b16bca24ba009bbc4864b74daac191",
-      "changed_at": "2026-10-25T14:27:43+09:00",
-      "reason": "Adopt user-approved guidance; separate operational instructions from maintained evidence and device-test notices",
+      "current_normalized_sha256": "cdc7a9e141c9a0a02a92bc58da9cae7874a581bf0152365f88fef92181660337",
+      "changed_at": "2026-11-09",
+      "reason": "Guide RPC-only additions toward Manual and distinguish Any from legacy NoVariableSync.",
+      "history": [
+        {
+          "path": "skills/udonsharp-authoring/references/usage.md",
+          "baseline_normalized_sha256": "e2bb1230669e9740edcbd435110be5cde44418d10c223857e851d46924813264",
+          "current_normalized_sha256": "1727b5947748de7ecfae77d8cc83b9fc74b16bca24ba009bbc4864b74daac191",
+          "changed_at": "2026-10-25T14:27:43+09:00",
+          "reason": "Adopt user-approved guidance; separate operational instructions from maintained evidence and device-test notices"
+        },
+        {
+          "path": "skills/udonsharp-authoring/references/usage.md",
+          "baseline_normalized_sha256": "e2bb1230669e9740edcbd435110be5cde44418d10c223857e851d46924813264",
+          "current_normalized_sha256": "a8006e7147724a414824e23142e1b5c26fa38f374821f4b926ddb4c4abb453b8",
+          "changed_at": "2026-11-09",
+          "reason": "Document optional helper limits, shared install state and conservative removal."
+        }
+      ]
+    },
+    {
+      "path": "skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoring.cs",
+      "baseline_normalized_sha256": "28727f11dc31aabc3383764abc58093efb17468d8156ee9d0c8c4af0d2ecf8c1",
+      "current_normalized_sha256": "a064ac9f6770825a38848c90084281b1bb9e52026a16b37f1c9ab5f49f680edf",
+      "changed_at": "2026-11-09",
+      "reason": "Explain the existing NoVariableSync rejection and the RPC-only Manual choice.",
+      "history": [
+        {
+          "path": "skills/udonsharp-authoring/assets/Editor/UdonSharpAuthoring.cs",
+          "baseline_normalized_sha256": "28727f11dc31aabc3383764abc58093efb17468d8156ee9d0c8c4af0d2ecf8c1",
+          "current_normalized_sha256": "ab280010b4542378a11dd685a32d5205990c789bd6b190dd4475401648fae8d2",
+          "changed_at": "2026-11-09",
+          "reason": "Warn only about concrete mode mismatches and affected sibling combinations; offer standard SDK add for NoVariableSync."
+        }
+      ]
+    },
+    {
+      "path": "skills/udonsharp-authoring/assets/UnitySkills/UdonSharpAuthoringSkills.cs",
+      "baseline_normalized_sha256": "09888646e3b1802357fd1d9df6fe44cf03f425effe48ae6637dcb667434d7e95",
+      "current_normalized_sha256": "641f7d35f5c1e479452af4cd783278ee0eb16f61fea5406e5974152e31e093e8",
+      "changed_at": "2026-11-09",
+      "reason": "Align the REST add description with the RPC-only Manual recommendation.",
+      "history": [
+        {
+          "path": "skills/udonsharp-authoring/assets/UnitySkills/UdonSharpAuthoringSkills.cs",
+          "baseline_normalized_sha256": "09888646e3b1802357fd1d9df6fe44cf03f425effe48ae6637dcb667434d7e95",
+          "current_normalized_sha256": "db2329163844f21c7803b8e95d13fba2bf55afcdb64cbe71d7f3d6a0e90b759e",
+          "changed_at": "2026-11-09",
+          "reason": "Clarify the REST adapter mode restrictions in its discoverable schema."
+        }
+      ]
+    },
+    {
+      "path": "skills/udonsharp-authoring/scripts/Install-UdonSharpAuthoring.ps1",
+      "baseline_normalized_sha256": "08a99038d0ec859752bb16406af951755824de4865f1c310f1f1853e0ec4347e",
+      "current_normalized_sha256": "e5b2790c3f28095b4985c338225d11973212f8dc77b07e5ff58d387e58b2fc5b",
+      "changed_at": "2026-11-09",
+      "reason": "Remove AGENTS writes, share per-skill lifecycle and resolve the optional Editor dependencies.",
+      "history": []
+    },
+    {
+      "path": "skills/udonsharp-authoring/tests/Test-Installer.ps1",
+      "baseline_normalized_sha256": "7bbfea7836dbb201c29667e5780c183aa03b99939d6ba6041a3ce54d8fead04f",
+      "current_normalized_sha256": "45ee659e35fc2de422792e51a5d938addd6bd80509385f93ce5f96ce65b465a9",
+      "changed_at": "2026-11-09",
+      "reason": "Verify AGENTS byte preservation, protected updates and scoped uninstall.",
+      "history": []
+    },
+    {
+      "path": "skills/udonsharp-authoring/scripts/check_editor_sources.py",
+      "baseline_normalized_sha256": "579e40701c5a1c236afe81e7c4bc28f76a01b5411e824b254ce4d48938189de1",
+      "current_normalized_sha256": "4aa4aef78c93c6785877ef54056773ae881f3e609c4a5cbf8e21b4cf1ab11cd5",
+      "changed_at": "2026-11-09",
+      "reason": "Scope review hints to integrated UdonSharp and reject missing scan inputs.",
+      "history": []
+    },
+    {
+      "path": "skills/udonsharp-authoring/tests/test_source_scan.py",
+      "baseline_normalized_sha256": "35adb2b4ef00871c65617b2dda925d160d896e214df5c19b46cee90500e73a07",
+      "current_normalized_sha256": "ddc684f6dd0668961856b4d202a516543937fb957f1de7dc2bb0d79f2055139e",
+      "changed_at": "2026-11-09",
+      "reason": "Exercise a missing source directory so a failed audit cannot look clean.",
       "history": []
     }
   ]

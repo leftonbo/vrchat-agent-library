@@ -1,4 +1,4 @@
-"""Read-only source inventory for a future pinned-copy deployment. Standard library only."""
+"""Read-only source inventory for skills and optional distribution attachments. Standard library only."""
 import argparse
 import hashlib
 import json
@@ -29,7 +29,7 @@ def normalized_hash(path):
     return hashlib.sha256(raw.replace(b'\r\n', b'\n')).hexdigest()
 
 
-def make_plan(root=ROOT, profile='core'):
+def make_plan(root=ROOT, profile='none'):
     root = root.resolve()
     manifest = json.loads((root / 'distribution/manifest.json').read_text(encoding='utf-8'))
     if profile not in manifest['profiles']:
@@ -60,20 +60,22 @@ def make_plan(root=ROOT, profile='core'):
         add(item['source'], item['target'], 'editor-tool')
     provenance = manifest['provenance_export']
     add(provenance['source'], provenance['target'], 'provenance')
-    contained(root, manifest['lock_target'])
+    states = [skill['target'] + '/' + manifest['state_filename'] for skill in manifest['skills']]
+    for state in states:
+        contained(root, state)
     try:
         commit = subprocess.check_output(['git', '-C', str(root), 'rev-parse', '--verify', 'HEAD'], text=True, stderr=subprocess.DEVNULL).strip()
         dirty = bool(subprocess.check_output(['git', '-C', str(root), 'status', '--porcelain=v1'], text=True))
-    except subprocess.CalledProcessError:
+    except (subprocess.CalledProcessError, FileNotFoundError):
         commit, dirty = None, True
     return dict(library=manifest['library'], candidate_version=manifest['candidate_version'], source_commit=commit,
                 source_dirty=dirty, releasable=bool(commit and not dirty and manifest['state'] == 'released'),
-                deployment_implemented=False, profile=profile, hash_policy='sha256-crlf-to-lf-v1', files=entries,
-                lock_target=manifest['lock_target'])
+                deployment_implemented=manifest['deployment_implemented'], profile=profile, hash_policy='sha256-crlf-to-lf-v1', files=entries,
+                state_targets=states)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profile', choices=['none', 'core', 'core-with-unityskills'], default='core')
+    parser.add_argument('--profile', choices=['none', 'core', 'core-with-unityskills'], default='none')
     args = parser.parse_args()
     print(json.dumps(make_plan(profile=args.profile), ensure_ascii=False, indent=2))
