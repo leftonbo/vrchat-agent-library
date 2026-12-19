@@ -25,7 +25,9 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(len(full['files']) - len(base['files']), 3)
         self.assertFalse(base['releasable'])
         self.assertTrue(base['deployment_implemented'])
-        self.assertEqual(len(base['state_targets']), 4)
+        self.assertIn('.agents/skills/vrchat-world-verification/install-state.json', base['state_targets'])
+        self.assertEqual(len(base['state_targets']), len(json.loads(
+            (ROOT / 'distribution/manifest.json').read_text(encoding='utf-8'))['skills']))
 
     def test_duplicate_targets_fail_before_plan_is_returned(self):
         with tempfile.TemporaryDirectory() as tmp:

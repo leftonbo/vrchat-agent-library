@@ -20,8 +20,19 @@ if ($name -notmatch '^[a-z0-9-]+$' -or !(Test-Path -LiteralPath "$source/SKILL.m
 }
 $skillPrefix = ".agents/skills/$name/"
 $stateKey = $skillPrefix + 'install-state.json'
-$editorPrefix = 'Assets/TonboWorkshop/Editor/UdonSharpAuthoring/'
-$editorKeys = @('UdonSharpAuthoring.cs','UdonSharpAuthoringWindow.cs','UdonSharpAuthoringSkills.cs') | ForEach-Object { $editorPrefix + $_ }
+# Keep the write and uninstall boundaries independent of caller-supplied paths.
+$editorKeys = @()
+switch -CaseSensitive ($name) {
+    'udonsharp-authoring' {
+        $editorPrefix = 'Assets/TonboWorkshop/Editor/UdonSharpAuthoring/'
+        $editorKeys = 'UdonSharpAuthoring.cs','UdonSharpAuthoringWindow.cs','UdonSharpAuthoringSkills.cs' |
+            ForEach-Object { $editorPrefix + $_ }
+    }
+    'vrchat-world-verification' {
+        $editorPrefix = 'Assets/TonboWorkshop/Editor/WorldVerification/'
+        $editorKeys = 'ClientSimRun.cs','WorldUiAudit.cs' | ForEach-Object { $editorPrefix + $_ }
+    }
+}
 
 function Get-ProjectFile([string]$key) {
     $path = $project
@@ -62,7 +73,7 @@ try {
         $state = Get-Content -Raw -LiteralPath $statePath | ConvertFrom-Json -AsHashtable
         if ($state.version -ne 1 -or $state.files -isnot [System.Collections.IDictionary]) { throw "Unsupported state: $statePath" }
         foreach ($key in $state.files.Keys) {
-            if ((!$key.StartsWith($skillPrefix, [StringComparison]::Ordinal) -and !($name -eq 'udonsharp-authoring' -and $key -cin $editorKeys)) -or $key -eq $stateKey -or $state.files[$key] -notmatch '^[a-f0-9]{64}$') {
+            if ((!$key.StartsWith($skillPrefix, [StringComparison]::Ordinal) -and $key -cnotin $editorKeys) -or $key -eq $stateKey -or $state.files[$key] -notmatch '^[a-f0-9]{64}$') {
                 throw "Invalid managed file: $key"
             }
             $prior[$key] = $state.files[$key]
@@ -71,7 +82,21 @@ try {
     $files = @{}
     $skillPath = Split-Path $statePath -Parent
     if (!$Uninstall) {
-        if ($source -eq $skillPath -and !$prior.Count) { throw 'Use the library source for the initial installation.' }
+        if ($source -eq $skillPath -and !$prior.Count) {
+            # Fresh layouts deliberately exclude installation state. Adopt only an exact snapshot.
+            $lock = Get-Content -LiteralPath (Get-ProjectFile '.agents/vrchat-library.lock.json') -Raw | ConvertFrom-Json
+            if ($lock.schema_version -ne 1 -or $lock.library -cne 'vrchat-agent-library' -or
+                $lock.state -cne 'fresh-project-snapshot' -or $lock.hash_policy -cne 'sha256-bytes' -or
+                $name -cnotin $lock.skills) { throw "Invalid library snapshot for $name" }
+            foreach ($entry in $lock.files) {
+                $key = [string]$entry.target
+                if (!$key.StartsWith($skillPrefix, [StringComparison]::Ordinal)) { continue }
+                if ($key -eq $stateKey -or $prior.ContainsKey($key) -or $entry.sha256 -notmatch '^[a-f0-9]{64}$' -or
+                    $entry.source -cne $key.Substring('.agents/'.Length)) { throw "Invalid snapshot entry: $key" }
+                $prior[$key] = $entry.sha256
+            }
+            if (!$prior.ContainsKey($skillPrefix + 'SKILL.md')) { throw "Missing snapshot for $name" }
+        }
         if ($source -eq $skillPath) {
             foreach ($key in $prior.Keys | Where-Object { $_.StartsWith($skillPrefix) }) {
                 $path = Get-ProjectFile $key
@@ -80,17 +105,18 @@ try {
                 }
             }
         }
-        foreach ($file in Get-ChildItem -Recurse -File -LiteralPath $source) {
+        foreach ($file in Get-ChildItem -Recurse -File -Force -LiteralPath $source) {
             if ($file.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw "Linked source: $($file.FullName)" }
             $relative = [IO.Path]::GetRelativePath($source, $file.FullName).Replace('\','/')
             $key = $skillPrefix + $relative
             if ($relative -eq 'install-state.json' -or $relative -match '(^|/)__pycache__/|\.(meta|pyc)$') { continue }
-            if ($source -eq $skillPath -and !$prior.ContainsKey($key)) { continue }
+            if ($source -eq $skillPath -and !$prior.ContainsKey($key)) { throw "Untracked local skill file: $key" }
             $files[$key] = $file.FullName
         }
         foreach ($file in $EditorFiles) {
             $key = $editorPrefix + [IO.Path]::GetFileName($file)
-            if ($name -ne 'udonsharp-authoring' -or $key -cnotin $editorKeys) { throw "Unknown Editor tool: $key" }
+            if ($key -cnotin $editorKeys -or ($source -eq $skillPath -and
+                !$files.ContainsValue([IO.Path]::GetFullPath($file)))) { throw "Unknown Editor tool: $key" }
             $files[$key] = $file
         }
     }
@@ -122,7 +148,7 @@ try {
             $changes[$key + '.meta'] = $null
         }
     }
-    if (!$changes.Count -and $next.Count -eq $prior.Count -and !@($next.Keys | Where-Object { $next[$_] -ne $prior[$_] }).Count) {
+    if ([IO.File]::Exists($statePath) -and !$changes.Count -and $next.Count -eq $prior.Count -and !@($next.Keys | Where-Object { $next[$_] -ne $prior[$_] }).Count) {
         return
     }
     $action = if ($Uninstall) { 'Remove' } else { 'Install/update' }

@@ -65,10 +65,17 @@
     {
       "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
       "baseline_normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",
-      "current_normalized_sha256": "dc4feca238ad8a3b848d962dc63985d26f585aef93241ef1e33b49e25603b2f6",
-      "changed_at": "2026-11-09",
-      "reason": "Specify the practical RPC-only sync choice and movement/scroll interaction where applicable.",
+      "current_normalized_sha256": "6255d6a338445b363f31cafd6d417d4403929fde4c41754102fc461587425467",
+      "changed_at": "2026-12-20",
+      "reason": "Route world-space Canvas diagnosis to World Verification and layer passthrough checks.",
       "history": [
+        {
+          "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
+          "baseline_normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",
+          "current_normalized_sha256": "dc4feca238ad8a3b848d962dc63985d26f585aef93241ef1e33b49e25603b2f6",
+          "changed_at": "2026-11-09",
+          "reason": "Specify the practical RPC-only sync choice and movement/scroll interaction where applicable."
+        },
         {
           "path": "skills/vrchat-ui-authoring-guidelines/SKILL.md",
           "baseline_normalized_sha256": "90edd0d9cf7598e5b6413c9ff8dd4348a2015305582324e5f38077962948fb7a",

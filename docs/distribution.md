@@ -1,6 +1,6 @@
 # Skill の導入・更新・削除
 
-PowerShell 7 で、利用する版のライブラリ checkout から実行する。1 回の操作は 1 Skill。4 つは個別にインストールできる。Skill 本文だけを使う場合は Unity、SDK、UnitySkills の起動・導入は不要。
+PowerShell 7 で、利用する版のライブラリ checkout から実行する。1 回の操作は 1 Skill。各 Skill は個別にインストールできる。Skill 本文だけを使う場合は Unity、SDK、UnitySkills の起動・導入は不要。
 
 ```powershell
 $project = 'D:/Worlds/Example'
@@ -28,6 +28,21 @@ authoring 単独 installer は従来どおり core/window と条件に応じた 
 ```
 
 Unity 2022.3 以降と、解決済みの統合版 UdonSharp が必要。`-SkipUnitySkills` で core のみ、指定を外すと manifest にある UnitySkills（2.9.1 以降）に adapter を追加する。core のみへの切替は管理対象の adapter と .meta を退避して削除する。既存の他の Editor ファイルは維持する。両入口の `-Uninstall` はその Skill に属する管理済み Editor コードも削除する。[Editor 操作例](../skills/udonsharp-authoring/references/usage.md)
+
+## World Verification
+
+Unity 2022.3 と VPM で解決した Worlds SDK がある場合、正本またはテンプレートのコピーから [検証ツール](../skills/vrchat-world-verification/SKILL.md) を導入する。正本では PowerShell 7 で次の順に実行する。
+
+```powershell
+./skills/vrchat-world-verification/scripts/Install-WorldVerification.ps1 -ProjectPath $project -WhatIf
+./skills/vrchat-world-verification/scripts/Install-WorldVerification.ps1 -ProjectPath $project
+```
+
+テンプレートでは生成時の lock と Skill 全体を照合し、初回だけ install-state.json を作る。通常の Skill 更新は Editor コードを維持する。Editor も更新するときは上記の専用スクリプトを使う。削除時は正本側から -Uninstall を指定する。共通スクリプトは隣の udonsharp-authoring に含まれる。
+
+隔離した新規プロジェクトでの動作確認には distribution/tests/WorldVerificationFixture.cs を Assets/App/Tests/Editor にコピーし、LocalOnly/verification-fixture.enabled を作る。最初に Unity のインポートと SDK の初期設定を済ませる。シーン・ドメイン再読み込みを無効にしたテンプレートの初期設定で Unity を -batchmode -executeMethod App.AppEditor.WorldVerificationFixture.Run で起動する。-quit は付けない。専用シーンを作成し、物理・uGUI と合成クリックを検査する。実クライアントの操作や到達は別に確認する。
+
+終了コードと今回の LocalOnly/verification-fixture.txt、各実行 ID の結果を照合する。初回の SDK 設定による再コンパイルで「ABORT unexpected script reload」になった場合、進行中の実行がないこととコンパイル結果を確認し、新しい Unity プロセスで再実行する。最終行が PASS fixture の場合だけ正常終了とする。時間切れ・例外・Play 中断の各ケースは意図的に発生させ、期待した終了状態と後始末を検査する。
 
 ## 旧 AGENTS.md ブロック
 

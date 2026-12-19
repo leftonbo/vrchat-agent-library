@@ -1,0 +1,3 @@
+interface:
+  display_name: "VRChat World Verification"
+  short_description: "Run ClientSim scenarios and diagnose VRChat world UI hits"

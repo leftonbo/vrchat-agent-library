@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased — World verification
+
+- World Verification の ClientSim 実行管理と Canvas 検査を追加。UI の確認手順から検査を案内し、生成直後のコピーからの初回導入でファイルの一致を確認する。
+
 ## Unreleased — 2026-11-09
 
 - T209 の保存済み生データを再集計し、測定した Unity オブジェクト型で同じ存在判定を行う場合に、暗黙 bool と `Utilities.IsValid` を `!= null` より優先する理由を [null 判定の指針](skills/udon-performance-reference/references/null-checks-t209.md) に戻した。

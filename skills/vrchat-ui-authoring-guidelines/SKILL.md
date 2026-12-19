@@ -5,6 +5,8 @@ description: Create or audit VRChat world-space uGUI canvases for player interac
 
 # VRChat のワールド空間 UI
 
+World Verification 導入済みなら、操作用 Canvas を選び Agents > World Verification > Audit Selected Canvas を実行する。Edit Mode の物理判定、Play 中の uGUI 検査、実際のボタン操作を分けて確認する。IgnoreRaycast も遮蔽候補。ユーザーレイヤーは Scene Descriptor の Interact Passthrough を確認する。[VRChat のレイヤー](https://creators.vrchat.com/worlds/layers/)
+
 対象 Canvas と想定入力（表示のみ、ポインター、ドラッグ、ホイール等）を確認する。監査では観察した設定と推奨修正を示す。実装では対象階層のレイアウト、イベント配線、翻訳を保つ。
 
 - **操作する Canvas** は World Space にし、Canvas と同じ GameObject に VRCUiShape と GraphicRaycaster を置く。通常のワールド操作では UI レイヤーを避ける。表示専用パネルには入力用コンポーネントを追加する必要はない。

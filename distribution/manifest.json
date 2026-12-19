@@ -12,6 +12,11 @@
       "target": ".agents/skills/vrchat-ui-authoring-guidelines"
     },
     {
+      "name": "vrchat-world-verification",
+      "source": "skills/vrchat-world-verification",
+      "target": ".agents/skills/vrchat-world-verification"
+    },
+    {
       "name": "udonsharp-authoring",
       "source": "skills/udonsharp-authoring",
       "target": ".agents/skills/udonsharp-authoring"
