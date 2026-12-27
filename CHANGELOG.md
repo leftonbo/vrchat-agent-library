@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased — 2026-12-28
+
+- udon-performance-reference に、多数の Udon の毎フレーム更新（T486）と文字列の連結（T228）の選択指針を追加。保存済みの生データを再集計し、選択例・例外・確認条件を本文に、測定条件と未確認の範囲を docs/evidence に分けた。Editor で得た稼働数の境目は、実クライアントの基準値として扱わない。
+
 ## Unreleased — World verification
 
 - World Verification の ClientSim 実行管理と Canvas 検査を追加。UI の確認手順から検査を案内し、生成直後のコピーからの初回導入でファイルの一致を確認する。

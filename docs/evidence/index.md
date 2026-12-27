@@ -16,4 +16,13 @@
 | [skills/vrchat-world-troubleshooting/references/server-time-wraparound.md](../../skills/vrchat-world-troubleshooting/references/server-time-wraparound.md) | [元の記録](vrchat-world-troubleshooting/references/server-time-wraparound.md) |
 | [skills/vrchat-world-troubleshooting/references/station-rotation.md](../../skills/vrchat-world-troubleshooting/references/station-rotation.md) | [元の記録](vrchat-world-troubleshooting/references/station-rotation.md) |
 
+## 移行後に追加した記録
+
+次の2件は旧referenceからの移行ではなく、2026-12-28に新しく作った記録。原典の生データは複製せず、固定commitとhashで参照する。
+
+| 利用側reference | 根拠記録 |
+|---|---|
+| [skills/udon-performance-reference/references/update-dispatch-t486.md](../../skills/udon-performance-reference/references/update-dispatch-t486.md) | [T486の記録](udon-performance-reference/references/update-dispatch-t486.md) |
+| [skills/udon-performance-reference/references/string-build-t228.md](../../skills/udon-performance-reference/references/string-build-t228.md) | [T228の記録](udon-performance-reference/references/string-build-t228.md) |
+
 Stationの2frameと入場復旧期限1秒、null判定の既定形、string配列の空文字初期化等はユーザーが承認したlibraryの方針。上の記録やSDKがその全てを保証したという扱いにはしない。

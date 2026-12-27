@@ -422,6 +422,152 @@
       "note": "Read the committed report and saved evidence. No Unity/client rerun or raw-data reanalysis in this library task. Measurement base dd1a4ed2fe1f593a328b10d15b73d5e42ed1a337 differs from the committed result snapshot."
     },
     {
+      "id": "LAB-UPDATE-T486",
+      "kind": "local-git-snapshot",
+      "repository": "VRCWorld-TonboUdonLabs",
+      "snapshot_commit": "19a992ad451d79add70eca1eec7479973c3259e2",
+      "checked_at": "2026-12-28T07:15:00+09:00",
+      "hash_basis": "git-blob-at-snapshot; working text normalized match checked",
+      "experiment_id": "T486",
+      "measured_at": "2026-12-20T06:40:06+09:00",
+      "files": [
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486.md",
+          "sha256": "eb07ebb8f90f822a3cdade4dfb0504d58e90fe99ba84aff285bfb91c9f8adc54",
+          "normalized_sha256": "eb07ebb8f90f822a3cdade4dfb0504d58e90fe99ba84aff285bfb91c9f8adc54"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/analyze.py",
+          "sha256": "fbfa18b427f48e3b1dd3a2732d5fb1b2a2b6b7b79236af0b478e9bf71f49193e",
+          "normalized_sha256": "fbfa18b427f48e3b1dd3a2732d5fb1b2a2b6b7b79236af0b478e9bf71f49193e"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/raw-editor.csv",
+          "sha256": "7d27c6ae8bd6a1b00405891a9ce560f620dcfd31b748207d2eab4df903f7a3e4",
+          "normalized_sha256": "7d27c6ae8bd6a1b00405891a9ce560f620dcfd31b748207d2eab4df903f7a3e4"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/summary-dispatch-editor.csv",
+          "sha256": "1ae00bf6b1e24424b5227e26b014d99f2c7ab55824fe2d85b288aeed16e7ca6f",
+          "normalized_sha256": "1ae00bf6b1e24424b5227e26b014d99f2c7ab55824fe2d85b288aeed16e7ca6f"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/summary-wide-editor.csv",
+          "sha256": "053ab4ce93717639c19cfb2ea16b5de159b3d6aba80beabd05573ab4affeeb0c",
+          "normalized_sha256": "053ab4ce93717639c19cfb2ea16b5de159b3d6aba80beabd05573ab4affeeb0c"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/comparisons-dispatch-editor.csv",
+          "sha256": "4f3c8fe2e606f3a074c0596df9a6df97ba114339ddf247654f1eaf0d72e57051",
+          "normalized_sha256": "4f3c8fe2e606f3a074c0596df9a6df97ba114339ddf247654f1eaf0d72e57051"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/comparisons-wide-editor.csv",
+          "sha256": "b101fba59b64b42bef9fc0acd791e4fd5dcd25527abf89d04b5ccf3113c02ec8",
+          "normalized_sha256": "b101fba59b64b42bef9fc0acd791e4fd5dcd25527abf89d04b5ccf3113c02ec8"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/validation-editor.csv",
+          "sha256": "03e8a0864df8be9ecc0dd924e1b9cb50d15501be41aa2b469c388ff3af786d35",
+          "normalized_sha256": "03e8a0864df8be9ecc0dd924e1b9cb50d15501be41aa2b469c388ff3af786d35"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/initial/raw-editor.csv",
+          "sha256": "731d8213ca96e25e5964b44d3aebfcdf2d2cbe356350ae3f32dcce919d0145ff",
+          "normalized_sha256": "731d8213ca96e25e5964b44d3aebfcdf2d2cbe356350ae3f32dcce919d0145ff"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/initial/raw-client.csv",
+          "sha256": "ef7195027762e8cbd915c504826272dace9963f7329dfe439a5307cffb3e3a99",
+          "normalized_sha256": "ef7195027762e8cbd915c504826272dace9963f7329dfe439a5307cffb3e3a99"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/initial/comparisons-wide-editor.csv",
+          "sha256": "d4378e658609ad4029cba1a00017ff484c68504aa5e8b89f2cdce9f3f2ad3ebb",
+          "normalized_sha256": "d4378e658609ad4029cba1a00017ff484c68504aa5e8b89f2cdce9f3f2ad3ebb"
+        },
+        {
+          "path": "Documents/Reports/2026-12-20-udon-update-dispatch-t486/initial/comparisons-wide-client.csv",
+          "sha256": "a1fa77498b3f5c030fd32157d7aa0ec6994d632e8c0e3d1ddd8bd05a14e2e8de",
+          "normalized_sha256": "a1fa77498b3f5c030fd32157d7aa0ec6994d632e8c0e3d1ddd8bd05a14e2e8de"
+        }
+      ],
+      "note": "Saved raw CSVs were re-aggregated with the committed analyze.py and matched the committed summaries. No Unity/client rerun. measured_at is the Editor rerun; the Desktop run was earlier."
+    },
+    {
+      "id": "LAB-STRING-T228",
+      "kind": "local-git-snapshot",
+      "repository": "VRCWorld-TonboUdonLabs",
+      "snapshot_commit": "c0a644af9a565d07175442ca33f51af82bc90280",
+      "checked_at": "2026-12-28T07:15:00+09:00",
+      "hash_basis": "git-blob-at-snapshot; working text normalized match checked",
+      "experiment_id": "UDON-STRING-T228",
+      "measured_at": "2026-10-27T13:17:00+09:00",
+      "files": [
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228.md",
+          "sha256": "b48fa6315585ff4e706be2a11e8bb9de269c509422a39c779743d94af442780a",
+          "normalized_sha256": "b48fa6315585ff4e706be2a11e8bb9de269c509422a39c779743d94af442780a"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/analyze.py",
+          "sha256": "0230abd9370b77cc62b2606ce7be74d4b9a8793c2c39ab23773b99f26ec58d8d",
+          "normalized_sha256": "0230abd9370b77cc62b2606ce7be74d4b9a8793c2c39ab23773b99f26ec58d8d"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/client-results.md",
+          "sha256": "5536fb161c16275d68e5ecfe3e0ac25312aaf4a6c46f680637ef10e8ac128dc0",
+          "normalized_sha256": "5536fb161c16275d68e5ecfe3e0ac25312aaf4a6c46f680637ef10e8ac128dc0"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/raw-editor.csv",
+          "sha256": "728c1bdf8f875f2f466789119f8eeda60b0f58f12dca4ad28b347862b0c31ded",
+          "normalized_sha256": "40a6b7b1203566b3364997daf5fab0866a23e777e25026828adda8d4fd733793"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/raw-client.csv",
+          "sha256": "6371a7ae4b0895fc4420804140d444a47e91713ada197711a410a914ebc315f8",
+          "normalized_sha256": "f225c93fccab305356bcabcc450f97a4c3f675587dd0f5dd78efe27f83bc9d61"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/summary.csv",
+          "sha256": "1a72b7b0b8c19e5436bd408769c04d9358db190d2fc876a03c25b92b49a7d108",
+          "normalized_sha256": "1a72b7b0b8c19e5436bd408769c04d9358db190d2fc876a03c25b92b49a7d108"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/summary-client.csv",
+          "sha256": "6ebe00e41d38499a63332cd2164a2d7189c99159e0a3d1da41c201728af9503d",
+          "normalized_sha256": "6ebe00e41d38499a63332cd2164a2d7189c99159e0a3d1da41c201728af9503d"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/comparisons.csv",
+          "sha256": "b3fbc01eeec8c265351fe0e0c8149f11f637bc8746cdde147b06546c9eefde41",
+          "normalized_sha256": "b3fbc01eeec8c265351fe0e0c8149f11f637bc8746cdde147b06546c9eefde41"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/comparisons-client.csv",
+          "sha256": "e0d2f77e13a7936c27416a276e36eee0bca427cc273614d63f3df03b50d6c679",
+          "normalized_sha256": "e0d2f77e13a7936c27416a276e36eee0bca427cc273614d63f3df03b50d6c679"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/validation.json",
+          "sha256": "1196474b2d1218257ca73d8e9d2b1aacf916128d9df1bb196ee4e110866a0d6b",
+          "normalized_sha256": "1196474b2d1218257ca73d8e9d2b1aacf916128d9df1bb196ee4e110866a0d6b"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/validation-client.json",
+          "sha256": "f027def2221fe96b13eda544f5b7f9302add131f77ef146be7c0e0659e601c6e",
+          "normalized_sha256": "f027def2221fe96b13eda544f5b7f9302add131f77ef146be7c0e0659e601c6e"
+        },
+        {
+          "path": "Documents/Reports/2026-10-27-udon-string-build-t228/assembly-summary.csv",
+          "sha256": "5c10cd780ad6fa9354cae808303702a681c5cbe3552202c71e3c629d85d70651",
+          "normalized_sha256": "5c10cd780ad6fa9354cae808303702a681c5cbe3552202c71e3c629d85d70651"
+        }
+      ],
+      "note": "Saved raw CSVs were re-aggregated with the committed analyze.py and matched the committed summaries. No Unity/client rerun. measured_at is the Editor run; the Desktop run started at 13:34 on the same day."
+    },
+    {
       "id": "LOCAL-UI-MMP",
       "kind": "local-git-snapshot",
       "repository": "World-MassiveMedalPusher",
@@ -614,6 +760,61 @@
           "No current client/HMD/Quest/multiplayer/GC test",
           "System.Object, VRCPlayerApi and UdonSharp proxy types not benchmarked",
           "Reported timings include loop and array access"
+        ]
+      }
+    },
+    {
+      "reference": "skills/udon-performance-reference/references/update-dispatch-t486.md",
+      "record": "docs/evidence/udon-performance-reference/references/update-dispatch-t486.md",
+      "record_origin": "new-record; archived_from_commit is the library base commit when this record was added, not a commit that contains it",
+      "archived_from_commit": "4b24e9b311a2164e78c67e7f8601354c937993a7",
+      "archived_normalized_sha256": "b5ffe446de5edea4a202438e867ee0381b72d3e365e6e3cdb2b90d43da692f76",
+      "metadata": {
+        "created_at": "2026-12-28",
+        "updated_at": "2026-12-28",
+        "status": "conditional",
+        "source_ids": [
+          "LAB-UPDATE-T486"
+        ],
+        "execution_layer": "historical-editor-udon-vm-and-pc-desktop-client",
+        "measured_at": "2026-12-20T06:40:06+09:00",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "local-measurement-record"
+        ],
+        "limitations": [
+          "Boundaries come from the Editor Udon VM only; PC Desktop fixed-active and churn comparisons were all unresolved",
+          "One integer increment per active object, 128 placed objects for the active-count series",
+          "Whole-frame CPU time, HMD, Quest, multiplayer and GC not measured",
+          "SDK 3.10.6 / Unity 2022.3.22f1 Editor; the client run used the initial single-window code"
+        ]
+      }
+    },
+    {
+      "reference": "skills/udon-performance-reference/references/string-build-t228.md",
+      "record": "docs/evidence/udon-performance-reference/references/string-build-t228.md",
+      "record_origin": "new-record; archived_from_commit is the library base commit when this record was added, not a commit that contains it",
+      "archived_from_commit": "4b24e9b311a2164e78c67e7f8601354c937993a7",
+      "archived_normalized_sha256": "782a96bb35892d81093f1a5b2791db04effe91e6c047d55821bd2de4b13b4b79",
+      "metadata": {
+        "created_at": "2026-12-28",
+        "updated_at": "2026-12-28",
+        "status": "conditional",
+        "source_ids": [
+          "LAB-STRING-T228"
+        ],
+        "execution_layer": "historical-editor-udon-vm-and-pc-desktop-client",
+        "measured_at": "2026-10-27T13:17:00+09:00",
+        "runtime_revalidated": false,
+        "evidence_kinds": [
+          "local-measurement-record",
+          "source-inspected"
+        ],
+        "limitations": [
+          "Single PC, one session per environment",
+          "SDK 3.10.5; client 2026.4.1-1935 with Udon debug logging enabled",
+          "HMD, Quest, multiplayer, long runs and GC not measured",
+          "Format specifiers, decimals, localization, rich text and TMP update cost not measured"
         ]
       }
     },

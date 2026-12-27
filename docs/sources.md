@@ -45,6 +45,13 @@ licenseの新規付与は行っていない。自作Skillと同梱コードは�
 
 LAB-NULL-T209: VRCWorld-TonboUdonLabs `626f732055ad53ae8eb2dbf33cbf61af46030d95` の `Documents/Reports/2026-10-24-udon-null-check-t209.md` と保存証跡。測定は2026-10-24のSDK 3.10.5 / Unity 2022.3.22f1 Editor Udon VM。保存commitと実験開始時の基点を区別する。今回の共通repo作業は原典読取・hash照合であり、再解析・再測定ではない。[指針と限界](../skills/udon-performance-reference/references/null-checks-t209.md)。
 
+## T486 毎フレーム更新・T228 文字列連結の追加（2026-12-28）
+
+- LAB-UPDATE-T486: VRCWorld-TonboUdonLabs `19a992ad451d79add70eca1eec7479973c3259e2` の `Documents/Reports/2026-12-20-udon-update-dispatch-t486.md` と保存証跡。[指針](../skills/udon-performance-reference/references/update-dispatch-t486.md)、[根拠記録](evidence/udon-performance-reference/references/update-dispatch-t486.md)。
+- LAB-STRING-T228: 同 `c0a644af9a565d07175442ca33f51af82bc90280` の `Documents/Reports/2026-10-27-udon-string-build-t228.md` と保存証跡。[指針](../skills/udon-performance-reference/references/string-build-t228.md)、[根拠記録](evidence/udon-performance-reference/references/string-build-t228.md)。
+
+どちらも保存済みの生CSVを原典の解析コードで再集計し、保存済みの集計と一致することを確認した。Unity・クライアントでの再計測はしていない。生データと実験sceneはLabsに残す。
+
 ## レビュー時の追記
 
 - WEB-STATION-LEGACY: [VRChat 技術メモ帳: VRC_Station](https://vrcworld.wiki.fc2.com/wiki/VRC_Station)。最終更新表示2019-09-02。水平入場→傾ける手順を記した過去資料。現在版での回避効果は未検証。
