@@ -21,6 +21,12 @@ Unity 2022.3 と VPM の Worlds SDK が解決済みのプロジェクトで使�
 3. CLEAR は物理経路の予測、PASS uGUI はその点での仮想カメラによるヒット結果。FAIL は経路や構成の問題、REVIEW は無効なボタン、操作距離に依存する物体、未確認の条件など。対象を特定して実際の入力と結果を照合する。レイヤーを自動変更しない。マスク、別 Canvas、透明な画像、子のクリック処理にも注意する。
 4. [レイヤー](https://creators.vrchat.com/worlds/layers/)と [UIShape](https://creators.vrchat.com/worlds/components/vrc_uishape/) の仕様、導入 SDK の ClientSimRaycaster と ClientSimInputModule を照合する。ユーザー層は Scene Descriptor の Interact Passthrough を使う。移動する物体、別カメラ、特殊なレイキャスター、VR の手が壁を越える場合は実測する。
 
+各視点で同じ UIShape の Button を横幅の 10%、50%、90% の3点で検査する。
+`SUMMARY Button` は検査した Button 数（checked）、検査できなかった Button 数（skipped）、対象外の操作部品数（unsupported）を示す。
+Physics と uGUI は全視点の検査点を数える。
+Slider、Toggle、ScrollRect などは `REVIEW` で型と階層を確認し、入れ子の UIShape は別に検査する。
+`PASS uGUI` でもクリックは実行しないので、ClientSim と実機でそれぞれ操作し、意図した処理が動くか確かめる。
+
 ## 作品別シナリオ
 
 `Assets/App/Tests/Editor/` の Editor コードで [IWorldScenario](assets/Editor/ClientSimRun.cs) を実装する。名前空間は TonboWorkshop.WorldVerification。引数なしの公開コンストラクターと ScenePath に副作用を持たせない。作品側の Agents メニューから ClientSimRun.Start<T>() を呼び、返された実行フォルダーを記録する。

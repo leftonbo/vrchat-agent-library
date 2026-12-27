@@ -171,12 +171,13 @@ namespace App.AppEditor
                 new WorldUiAudit.View("Left hand (synthetic)", new Vector3(-.2f, 1.2f, .5f)),
                 new WorldUiAudit.View("Right hand (synthetic)", new Vector3(.2f, 1.2f, .5f))
             };
-            void Expect(string label, string prefix)
+            List<string> Expect(string label, string prefix)
             {
                 var rows = WorldUiAudit.Check(panel, views);
                 File.AppendAllLines(folder + "/ui.txt", new[] { label }.Concat(rows));
                 if (panel.worldCamera != original || rows.Count(s => s.StartsWith(prefix)) != 3 * views.Length)
                     throw new Exception(label + " expected " + prefix);
+                return rows;
             }
             Expect("Default", "FAIL Blocked");
             wall.layer = 2;
@@ -207,6 +208,19 @@ namespace App.AppEditor
             Expect("Two colliders on one UIShape", "PASS uGUI");
             panel.GetComponents<BoxCollider>()[0].enabled = false;
             Expect("Only second collider enabled", "PASS uGUI");
+            var slider = new GameObject("Volume", typeof(RectTransform), typeof(Slider));
+            slider.transform.SetParent(panel.transform, false);
+            // Depth 3 at scale .01: the rear face is on the button plane, then 5 mm in front.
+            second.center = new Vector3(0, 0, -1.5f);
+            var edge = Expect("Button on face with Slider", "PASS uGUI");
+            if (!edge.Contains("REVIEW Unsupported Slider Panel/Volume") ||
+                !edge.Contains("SUMMARY Button checked=1 skipped=0 unsupported=1 Slider=1"))
+                throw new Exception("Missing unchecked Slider");
+            second.center = new Vector3(0, 0, -2);
+            var outside = Expect("Button 5 mm outside", "FAIL Outside UIShape bounds");
+            if (outside.Any(s => s.StartsWith("CLEAR") || s.StartsWith("PASS")))
+                throw new Exception("Outside point reached the hit probe");
+            second.center = Vector3.zero;
             var button = panel.GetComponentInChildren<Button>();
             int clicks = 0;
             button.onClick.AddListener(() => clicks++);

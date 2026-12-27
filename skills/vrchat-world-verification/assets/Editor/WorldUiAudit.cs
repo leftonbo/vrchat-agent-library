@@ -63,19 +63,16 @@ namespace TonboWorkshop.WorldVerification
             if (descriptor.Length != 1) output.Add("REVIEW Expected one active Scene Descriptor");
             if (boxes.Length == 0) output.Add("REVIEW No BoxCollider yet. Verify SDK-generated bounds in Play.");
             else if (!boxes.Any(b => b.enabled)) output.Add("FAIL Disabled BoxCollider");
-            if (output.Count != 0) return output;
-
-            int mask = InteractiveMask(descriptor[0].interactThruLayers);
-            if (((1 << canvas.gameObject.layer) & mask) == 0)
-            {
+            int mask = descriptor.Length == 1 ? InteractiveMask(descriptor[0].interactThruLayers) : 0;
+            if (output.Count == 0 && ((1 << canvas.gameObject.layer) & mask) == 0)
                 output.Add("FAIL Canvas on passthrough layer " + canvas.gameObject.layer);
-                return output;
-            }
-            var controls = canvas.GetComponentsInChildren<Button>()
-                .Where(b => b.GetComponentInParent<VRC_UiShape>() == shape).ToArray();
-            if (controls.Length == 0) return new List<string> { "REVIEW No active buttons under this UIShape" };
+
+            bool ready = output.Count == 0;
+            if (ready) output.Add("CONFIG " + PathOf(canvas.transform) + " mask=" + mask);
+            var controls = CollectButtons(canvas, shape, ready, output);
+            if (controls.Count == 0) return output;
+            int samples = 0, clear = 0, failed = 0, probed = 0, passed = 0;
             if (!Physics.queriesHitTriggers) output.Add("REVIEW Physics.queriesHitTriggers disabled");
-            output.Add("CONFIG " + PathOf(canvas.transform) + " mask=" + mask);
             if (!Application.isPlaying) output.Add("REVIEW Edit Mode checks geometry only. Repeat in Play for uGUI.");
             Physics.SyncTransforms();
             using (var probe = Application.isPlaying ? new GraphicProbe(systems[0]) : null)
@@ -83,11 +80,6 @@ namespace TonboWorkshop.WorldVerification
                 foreach (var button in controls)
                 {
                     string name = PathOf(button.transform);
-                    if (!button.isActiveAndEnabled || !button.IsInteractable())
-                    {
-                        output.Add("REVIEW Disabled button or CanvasGroup " + name);
-                        continue;
-                    }
                     var rect = (RectTransform)button.transform;
                     foreach (var view in views)
                     foreach (int percent in new[] { 10, 50, 90 })
@@ -97,12 +89,57 @@ namespace TonboWorkshop.WorldVerification
                         string sample = name + " / " + view.Name + " / " + percent + "%";
                         string physical = Trace(boxes, view.Origin, point, mask);
                         output.Add(physical + " / " + sample);
-                        if (probe != null && physical.StartsWith("CLEAR"))
-                            output.Add(probe.Hit(button, view.Origin, point) + " / " + sample);
+                        samples++;
+                        if (physical.StartsWith("FAIL")) failed++;
+                        if (!physical.StartsWith("CLEAR")) continue;
+                        clear++;
+                        if (probe == null) continue;
+                        string hit = probe.Hit(button, view.Origin, point);
+                        output.Add(hit + " / " + sample);
+                        probed++;
+                        if (hit.StartsWith("PASS")) passed++;
                     }
                 }
             }
+            output.Add($"SUMMARY Physics checked={samples} clear={clear} fail={failed} review={samples - clear - failed}");
+            output.Add($"SUMMARY uGUI checked={probed} pass={passed} fail={probed - passed} skipped={samples - probed}");
             return output;
+        }
+
+        static List<Button> CollectButtons(Canvas canvas, VRC_UiShape shape, bool ready, List<string> output)
+        {
+            var buttons = new List<Button>();
+            var unsupported = new List<string>();
+            int total = 0;
+            bool hasActiveButton = false;
+            foreach (var c in canvas.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (!(c is Selectable || c is IPointerClickHandler || c is IPointerDownHandler ||
+                    c is IPointerUpHandler || c is IDragHandler || c is IScrollHandler))
+                    continue;
+                if (c.GetComponentInParent<VRC_UiShape>(true) != shape) continue;
+                string path = PathOf(c.transform);
+                if (!(c is Button button))
+                {
+                    string type = c.GetType().Name;
+                    unsupported.Add(type);
+                    output.Add($"REVIEW Unsupported {type} {path}");
+                    continue;
+                }
+
+                total++;
+                hasActiveButton |= button.gameObject.activeInHierarchy;
+                if (!ready) output.Add("REVIEW Button skipped due to setup " + path);
+                else if (!(button.transform is RectTransform)) output.Add("REVIEW Button missing RectTransform " + path);
+                else if (!button.isActiveAndEnabled || !button.IsInteractable())
+                    output.Add("REVIEW Disabled button or CanvasGroup " + path);
+                else buttons.Add(button);
+            }
+            if (ready && !hasActiveButton) output.Add("REVIEW No active buttons under this UIShape");
+            var types = unsupported.GroupBy(t => t).Select(g => $"{g.Key}={g.Count()}");
+            output.Add($"SUMMARY Button checked={buttons.Count} skipped={total - buttons.Count} unsupported={unsupported.Count}"
+                + (unsupported.Count == 0 ? "" : " " + string.Join(" ", types)));
+            return buttons;
         }
 
         static string PathOf(Transform t) => t.parent ? PathOf(t.parent) + "/" + t.name : t.name;
@@ -114,8 +151,18 @@ namespace TonboWorkshop.WorldVerification
                 return "REVIEW Invalid ray origin";
             var target = boxes[0].gameObject;
             if (Vector3.Dot(offset, target.transform.forward) <= 0) return "FAIL Behind Canvas";
-            if (!boxes.Any(b => b.enabled && Vector3.Distance(b.ClosestPoint(point), point) < .01f))
-                return "FAIL Outside UIShape bounds";
+            float gap = boxes.Where(b => b.enabled).Select(b => Vector3.Distance(b.ClosestPoint(point), point))
+                .DefaultIfEmpty(float.NaN).Min();
+            if (float.IsNaN(gap) || float.IsInfinity(gap)) return "REVIEW Invalid UIShape bounds";
+
+            // Budget two float steps for world coordinates and eight for the rotated local offset.
+            const float stepAtOne = 1f / (1 << 23);
+            float radius = Vector3.Distance(point, target.transform.position);
+            float tolerance = stepAtOne * (2 * point.magnitude + 8 * Mathf.Max(1f, radius));
+            if (gap > tolerance) return $"FAIL Outside UIShape bounds gap={gap * 1000:F3}mm";
+            // At low precision keep millimetre-scale gaps out of CLEAR.
+            if (gap >= .001f) return $"REVIEW UIShape bounds precision gap={gap * 1000:F3}mm";
+
             var ray = new Ray(origin, offset.normalized);
             // ClientSim resolves UIShape on the hit GameObject. Multiple colliders can share that shape.
             var hits = Physics.RaycastAll(ray, offset.magnitude + .01f, mask, QueryTriggerInteraction.UseGlobal)
