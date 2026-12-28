@@ -79,3 +79,7 @@ LAB-NULL-T209: VRCWorld-TonboUdonLabs `626f732055ad53ae8eb2dbf33cbf61af46030d95`
 SDK-WORLDS-3106 は解決済み com.vrchat.worlds 3.10.6 の静的確認。追加 API、同期方式の補正と兄弟への書き込み、通常 scene の列挙、旧 Prefab/scene の移行処理のファイル hash を sources.json に記録した。公開文書 WEB-USHARP-EDITOR の 0.x モデルと WEB-USHARP-MIGRATION の 1.0 以降の差、および WEB-USHARP-MODES、WEB-UNITY-PREFAB は [SDK reference](../skills/udonsharp-authoring/references/current-sdk.md) に対応する。WEB-UISHAPE は UI の入力設定と症状別の対処を区別するために参照した。
 
 USER-SYNC-UI-20261109 は制作経験に基づくレビュー。新規 RPC 専用の Manual、Continuous の通信負荷を考慮した選択、ScrollRect の感度と移動入力の競合を利用手順に反映した。3.10.6 の同期モード補正と ObjectSync 同居時の警告は SDK ソースで確認できる。通信量や実機入力の観測とは区別する。
+
+## ClientSim の初回警告（T664）
+
+SDK-WORLDS-3105-CLIENTSIM-MENU は、同梱 prefab の Accept ボタンと `WarningAccepted()` の接続、ページの切替、カメラの準備、Unity の `SessionState` への受諾記録を確認した SDK 3.10.5 のソース。公式の [ClientSim Menu](https://creators.vrchat.com/worlds/clientsim/systems/runtime/menu/) はページの役割、[SDK 3.7.6 リリースノート](https://creators.vrchat.com/releases/release-3-7-6/#client-sim) は `Hide Menu on Launch` の適用条件を説明する。受諾後の表示範囲は対象 SDK の実装を参照する。

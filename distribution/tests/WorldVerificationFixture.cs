@@ -9,6 +9,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using VRC.SDK3.ClientSim;
+using VRC.SDK3.ClientSim.Editor;
 using VRC.SDK3.Components;
 using Object = UnityEngine.Object;
 
@@ -20,11 +22,13 @@ namespace App.AppEditor
         static readonly string PathName = "Assets/App/World/Scenes/VerificationFixture-" +
             System.Diagnostics.Process.GetCurrentProcess().Id + ".unity";
         const string Summary = "LocalOnly/verification-fixture.txt";
-        static readonly string[] Expected = { "PASS", "PASS", "TIMEOUT", "FAIL", "ABORT", "PASS" };
+        static readonly string[] Expected = { "PASS", "PASS", "PASS", "TIMEOUT", "FAIL", "ABORT" };
+        const string AcceptedWarning = "ClientSim startup warning accepted";
         static int round, cleaned;
         static double deadline;
         static string folder;
         static bool cancelled, attaching, attached;
+        static bool observingManualPlay;
         static int exceptions;
         public string ScenePath => PathName;
 
@@ -33,6 +37,8 @@ namespace App.AppEditor
             if (!Application.isBatchMode || !File.Exists("LocalOnly/verification-fixture.enabled") ||
                 File.Exists(PathName) || EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Use a fresh, explicitly enabled batch fixture.");
+            if (!ClientSimProjectSettingsSetup.IsUsingCorrectSettings())
+                throw new InvalidOperationException("Finish the SDK's ClientSim project settings setup first.");
             for (int i = 0; i < EditorSceneManager.sceneCount; i++)
                 if (EditorSceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Dirty scene");
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -58,6 +64,12 @@ namespace App.AppEditor
             ((RectTransform)button.transform).sizeDelta = new Vector2(100, 50);
             if (!EditorSceneManager.SaveScene(scene, PathName)) throw new Exception("Fixture save failed");
             File.WriteAllText(Summary, "Fixture scene saved\n");
+            ClientSimRuntimeLoader.BeginUnityTesting(new ClientSimSettings
+            {
+                initializationDelay = .5f,
+                hideMenuOnLaunch = false
+            });
+            EditorApplication.quitting += ClientSimRuntimeLoader.EndUnityTesting;
             AssemblyReloadEvents.beforeAssemblyReload += Interrupted;
             Application.logMessageReceived += RecordException;
             deadline = EditorApplication.timeSinceStartup + 180;
@@ -83,7 +95,7 @@ namespace App.AppEditor
                 if (EditorApplication.timeSinceStartup > deadline) throw new TimeoutException("Fixture");
                 if (ClientSimRun.Active)
                 {
-                    if (round == 4 && !cancelled && File.ReadAllText(folder + "/steps.txt").Contains("BEGIN Cancel"))
+                    if (round == 5 && !cancelled && File.ReadAllText(folder + "/steps.txt").Contains("BEGIN Cancel"))
                     {
                         cancelled = true;
                         EditorApplication.ExitPlaymode();
@@ -92,6 +104,11 @@ namespace App.AppEditor
                 }
                 if (attaching && EditorApplication.isPlaying)
                 {
+                    if (!TryObserveMenu(out var menu, out var visible)) return;
+                    var page = menu.GetDisplayedPage();
+                    if (page != ClientSimMenu.ClientSimDisplayedPage.WARNING_PAGE || !visible)
+                        throw new Exception("First manual Play must display the startup warning: " + page + ", visible=" + visible);
+                    File.AppendAllText(Summary, "PASS first manual Play displays warning\n");
                     attaching = false;
                     attached = true;
                     folder = ClientSimRun.Start<WorldVerificationFixture>();
@@ -101,9 +118,24 @@ namespace App.AppEditor
                 {
                     if (!EditorApplication.isPlaying || !EditorApplication.isPlayingOrWillChangePlaymode)
                         throw new Exception("Attached run stopped an existing Play");
+                    if (!TryObserveMenu(out var menu, out var visible) ||
+                        menu.GetDisplayedPage() != ClientSimMenu.ClientSimDisplayedPage.WARNING_PAGE || !visible)
+                        throw new Exception("Attached run changed the warning");
                     attached = false;
-                    File.AppendAllText(Summary, "PASS attached Play preserved\n");
+                    File.AppendAllText(Summary, "PASS attached Play and warning preserved\n");
                     EditorApplication.ExitPlaymode();
+                    return;
+                }
+                if (observingManualPlay)
+                {
+                    if (!EditorApplication.isPlaying || !TryObserveMenu(out var menu, out var visible)) return;
+                    if (menu.GetDisplayedPage() != ClientSimMenu.ClientSimDisplayedPage.PAUSE_MENU || !visible)
+                        throw new Exception("Later manual Play must show the normal pause menu");
+                    File.AppendAllText(Summary, "PASS later manual Play remembers warning acceptance\nPASS fixture\n");
+                    EditorApplication.update -= Drive;
+                    AssemblyReloadEvents.beforeAssemblyReload -= Interrupted;
+                    Application.logMessageReceived -= RecordException;
+                    EditorApplication.Exit(0);
                     return;
                 }
                 if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isPlaying ||
@@ -114,18 +146,18 @@ namespace App.AppEditor
                     File.AppendAllText(Summary, folder + " " + result);
                     if (!result.StartsWith(Expected[round] + " /") || cleaned != round + 1)
                         throw new Exception("Unexpected status or cleanup count: " + cleaned);
+                    int acceptances = File.ReadLines(folder + "/steps.txt").Count(line => line.EndsWith(AcceptedWarning));
+                    if (acceptances != (round == 1 ? 1 : 0))
+                        throw new Exception("Unexpected startup warning acceptance count: " + acceptances);
                     round++;
                 }
                 if (round == Expected.Length)
                 {
-                    File.AppendAllText(Summary, "PASS fixture\n");
-                    EditorApplication.update -= Drive;
-                    AssemblyReloadEvents.beforeAssemblyReload -= Interrupted;
-                    Application.logMessageReceived -= RecordException;
-                    EditorApplication.Exit(0);
+                    observingManualPlay = true;
+                    EditorApplication.EnterPlaymode();
                     return;
                 }
-                if (round == 5)
+                if (round == 0)
                 {
                     attaching = true;
                     EditorApplication.EnterPlaymode();
@@ -149,13 +181,42 @@ namespace App.AppEditor
 
         public IEnumerable<CheckStep> Steps()
         {
-            if (round == 2) yield return new CheckStep("Timeout", () => false, .1);
-            if (round == 3) yield return new CheckStep("Throw", () => throw new Exception("Expected exception"));
-            if (round == 4) yield return new CheckStep("Cancel", () => false);
+            if (round == 0)
+            {
+                yield return new CheckStep("Attach to existing Play", () => true);
+                yield break;
+            }
+            if (round == 1 || round == 2)
+                yield return new CheckStep("Startup menu", CheckStartupMenu);
+            if (round == 3) yield return new CheckStep("Timeout", () => false, .1);
+            if (round == 4) yield return new CheckStep("Throw", () => throw new Exception("Expected exception"));
+            if (round == 5) yield return new CheckStep("Cancel", () => false);
             yield return new CheckStep("UI matrix", Audit);
         }
 
         public void Cleanup() => cleaned++;
+
+        static bool CheckStartupMenu()
+        {
+            if (!TryObserveMenu(out var menu, out var visible)) return false;
+            var page = menu.GetDisplayedPage();
+            if (page != ClientSimMenu.ClientSimDisplayedPage.PAUSE_MENU || visible != (round == 2))
+                throw new Exception("Unexpected startup menu: " + page + ", visible=" + visible);
+            // The UI audit exercises the world with the pause menu closed.
+            if (visible) menu.CloseMenu();
+            return true;
+        }
+
+        static bool TryObserveMenu(out ClientSimMenu menu, out bool visible)
+        {
+            var clientSim = Array.Find(Resources.FindObjectsOfTypeAll<ClientSimMain>(),
+                candidate => candidate.gameObject.scene.isLoaded && candidate.isActiveAndEnabled);
+            menu = clientSim ? clientSim.GetComponentInChildren<ClientSimMenu>() : null;
+            var canvas = menu ? menu.GetComponentInChildren<Canvas>(true) : null;
+            visible = canvas && canvas.isActiveAndEnabled;
+            var cameraStack = clientSim ? clientSim.GetComponentInChildren<ClientSimStackedVRCameraSystem>() : null;
+            return canvas && cameraStack && cameraStack.Cameras?.Count > 0;
+        }
 
         static bool Audit()
         {

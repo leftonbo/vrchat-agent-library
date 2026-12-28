@@ -7,6 +7,7 @@
 ## Unreleased — World verification
 
 - World Verification の ClientSim 実行管理と Canvas 検査を追加。UI の確認手順から検査を案内し、生成直後のコピーからの初回導入でファイルの一致を確認する。
+- 検証ツールが開始した Play で、ClientSim の初回警告を受諾してからシナリオを実行する。途中接続と受諾済みの Play を検証し、同じ Editor 内で受諾状態を共有する影響を手順に記載する。
 
 ## Unreleased — 2026-11-09
 

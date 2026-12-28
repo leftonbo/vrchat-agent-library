@@ -35,3 +35,13 @@ Slider、Toggle、ScrollRect などは `REVIEW` で型と階層を確認し、�
 - Cleanup で変更した設定を戻す。途中停止や対象の破棄にも対応する。実行中の Play に接続すると自動終了しない。中断は Agents > World Verification > Cancel Run。
 - `LocalOnly/WorldVerification/<id>/` の steps.txt と result.txt、UI 検査の ui.txt を区別する。実行IDが違う結果や終了記録のないものを合格扱いしない。シナリオから Check を使うときは返された各行を自分で保存し、FAIL や未確認を判定する。個人情報や認証情報を出力しない。
 - 連続 Play と中断後の復元を確認する。ClientSim の結果と実機・複数人の結果を分ける。
+
+### ClientSim の初回警告
+
+`ClientSimRun` は、自分で開始した Play で初回警告が表示されたとき、シナリオを始める前に SDK の Accept と同じ処理で閉じる。受諾した実行の steps.txt には `ClientSim startup warning accepted` が残る。手動 Play や実行中の Play への途中接続で警告が表示された場合は、人が Accept を押す。
+
+独自の Editor 検証コードで同じ処理を行う場合は、Play を開始した時点で所有権を記録し、その実行の初期化中だけ [ClientSimRun の処理](assets/Editor/ClientSimRun.cs) を参考にする。
+
+1. ClientSim とローカルプレイヤーを待つ。SDK の `ClientSimMenu.GetDisplayedPage()` でページを確認し、起動待機ページなら表示が切り替わるのを待つ。設定不備のページが出た場合は SDK 設定を確認する。
+2. `WARNING_PAGE` が表示中で、ClientSim のカメラスタックにカメラが作られてから `WarningAccepted()` を一度呼ぶ。メニューの Canvas には先にプレイヤーのカメラが割り当てられる場合がある。SDK を更新したときは、準備状態の判定と Accept の挙動を導入版で確認する。
+3. 通常の Pause メニューは `Hide Menu On Launch` など既存の SDK 設定に従う。Worlds SDK 3.10.5 では Accept の結果が Unity の起動中に共有されるため、検証で受諾した後は同じ Editor の手動 Play にも初回警告は再表示されない。初回警告ありの確認には、新しい Editor プロセスを使う。

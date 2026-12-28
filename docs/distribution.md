@@ -42,7 +42,7 @@ Unity 2022.3 と VPM で解決した Worlds SDK がある場合、正本また�
 
 隔離した新規プロジェクトでの動作確認には distribution/tests/WorldVerificationFixture.cs を Assets/App/Tests/Editor にコピーし、LocalOnly/verification-fixture.enabled を作る。最初に Unity のインポートと SDK の初期設定を済ませる。シーン・ドメイン再読み込みを無効にしたテンプレートの初期設定で Unity を -batchmode -executeMethod App.AppEditor.WorldVerificationFixture.Run で起動する。-quit は付けない。専用シーンを作成し、物理・uGUI と合成クリックを検査する。実クライアントの操作や到達は別に確認する。
 
-終了コードと今回の LocalOnly/verification-fixture.txt、各実行 ID の結果を照合する。初回の SDK 設定による再コンパイルで「ABORT unexpected script reload」になった場合、進行中の実行がないこととコンパイル結果を確認し、新しい Unity プロセスで再実行する。最終行が PASS fixture の場合だけ正常終了とする。時間切れ・例外・Play 中断の各ケースは意図的に発生させ、期待した終了状態と後始末を検査する。
+終了コードと今回の LocalOnly/verification-fixture.txt、各実行 ID の結果を照合する。新しい Unity プロセスで、初回の手動 Play 相当と途中接続で警告が残ること、ツールが開始した Play で警告が閉じること、以後の Play は通常の Pause メニューになることを検査する。初回の SDK 設定による再コンパイルで「ABORT unexpected script reload」になった場合、進行中の実行がないこととコンパイル結果を確認し、新しい Unity プロセスで再実行する。最終行が PASS fixture の場合だけ正常終了とする。時間切れ・例外・Play 中断の各ケースは意図的に発生させ、期待した終了状態と後始末を検査する。
 
 ## 旧 AGENTS.md ブロック
 

@@ -680,6 +680,40 @@
       ]
     },
     {
+      "id": "SDK-WORLDS-3105-CLIENTSIM-MENU",
+      "kind": "installed-package-source",
+      "package": "com.vrchat.worlds",
+      "version": "3.10.5",
+      "unity": "2022.3.22f1",
+      "checked_at": "2026-12-28",
+      "files": [
+        {
+          "path": "Integrations/ClientSim/Runtime/System/ClientSimMenu.cs",
+          "sha256": "6236f065d72a50349fe0ce39ee38bab881461cac95b94631d9d6361402838ccd"
+        },
+        {
+          "path": "Integrations/ClientSim/Runtime/System/ClientSimMain.cs",
+          "sha256": "100b7ad553d2b91b476b4e592b41b21bd283c4592a61e830c03141076f0b99fb"
+        },
+        {
+          "path": "Integrations/ClientSim/Runtime/System/ClientSimBaseInput.cs",
+          "sha256": "ece74288af0d61d28dc637e3df7273a0725d77197823e923044f91a8a2a256ed"
+        },
+        {
+          "path": "Integrations/ClientSim/Runtime/System/ClientSimSessionState.cs",
+          "sha256": "84039b0ea3c1782771cad957f85a660d8573be9e51cea797f73b3b5e15124ca8"
+        },
+        {
+          "path": "Integrations/ClientSim/Runtime/CameraStacking/ClientSimStackedVRCameraSystem.cs",
+          "sha256": "dc0af063b7ccbbb1f75243c6205658bc8d0d95af2a4c9c00eb4a7d4b4ca81e41"
+        },
+        {
+          "path": "Integrations/ClientSim/Runtime/Resources/ClientSim/Prefabs/ClientSimMenu.prefab",
+          "sha256": "100fb25734fabaec15a8db33a1d7d69737a9178a0bc8d4d5f5b2d1664e4e642f"
+        }
+      ]
+    },
+    {
       "id": "USER-SYNC-UI-20261109",
       "kind": "user-report",
       "checked_at": "2026-11-09",

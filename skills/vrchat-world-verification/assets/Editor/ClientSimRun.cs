@@ -133,6 +133,7 @@ namespace TonboWorkshop.WorldVerification
                 if (scenario == null)
                 {
                     if (!ClientSimMain.HasInstance() || !Utilities.IsValid(Networking.LocalPlayer)) return;
+                    if (run.ownsPlay && !PrepareStartupWarning()) return;
                     run.started = true;
                     SessionState.SetString(Key, JsonUtility.ToJson(run));
                     scenario = (IWorldScenario)Activator.CreateInstance(Type.GetType(run.type, true));
@@ -164,6 +165,35 @@ namespace TonboWorkshop.WorldVerification
                 if (!Active) throw;
                 Finish("FAIL", e.GetType().Name + ": " + e.Message);
             }
+        }
+
+        static bool PrepareStartupWarning()
+        {
+            // Include SDK components flagged to prevent saving, and exclude prefab assets.
+            var clientSim = Array.Find(Resources.FindObjectsOfTypeAll<ClientSimMain>(),
+                candidate => candidate.gameObject.scene.isLoaded && candidate.isActiveAndEnabled);
+            if (!clientSim) return true;
+
+            var menu = clientSim.GetComponentInChildren<ClientSimMenu>();
+            if (!menu) return true;
+
+            var page = menu.GetDisplayedPage();
+            if (page != ClientSimMenu.ClientSimDisplayedPage.WARNING_PAGE &&
+                page != ClientSimMenu.ClientSimDisplayedPage.DELAYED_START_PAGE) return true;
+
+            var canvas = menu.GetComponentInChildren<Canvas>();
+            if (!canvas || !canvas.isActiveAndEnabled) return true;
+
+            // The canvas can use the player camera before ClientSim's camera stack allows the menu to close.
+            var cameraStack = clientSim.GetComponentInChildren<ClientSimStackedVRCameraSystem>();
+            if (!cameraStack || cameraStack.Cameras == null || cameraStack.Cameras.Count == 0) return false;
+
+            if (page == ClientSimMenu.ClientSimDisplayedPage.WARNING_PAGE)
+            {
+                menu.WarningAccepted();
+                Note("ClientSim startup warning accepted");
+            }
+            return true;
         }
 
         static void Note(string message) =>
